@@ -5,14 +5,20 @@ const { loggedIn: isLoggedIn, clear } = useUserSession();
 
 async function logout() {
   await clear();
-  await navigateTo('/');
 }
 </script>
 
 <template>
+  <button
+    v-if="isLoggedIn"
+    @click="logout"
+  >
+    Logout
+  </button>
+
   <!-- this must be an a tag and not a NuxtLink. NuxtLink throws 404 -->
   <a
-    v-if="!isLoggedIn"
+    v-else
     :href="authRoute"
     class="outline login-button"
     role="button"
@@ -20,13 +26,6 @@ async function logout() {
     <Icon name="qlementine-icons:user-16" />
     <span>Login</span>
   </a>
-
-  <button
-    v-else
-    @click="logout"
-  >
-    Logout
-  </button>
 </template>
 
 <style scoped>
