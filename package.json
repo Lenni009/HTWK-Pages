@@ -16,10 +16,9 @@
     "view-db": "bun --env-file=.env.development drizzle-kit studio"
   },
   "dependencies": {
-    "@libsql/client": "^0.17.0",
+    "@libsql/client": "^0.18.0",
     "@nuxt/icon": "^2.5.1",
     "@picocss/pico": "^2.1.1",
-    "@vue.ts/complex-types": "^1.0.0-beta.13",
     "@vueuse/nuxt": "^15.0.0",
     "drizzle-kit": "^0.31.9",
     "drizzle-orm": "^0.45.1",
@@ -28,13 +27,13 @@
     "nuxt-auth-utils": "^0.5.31",
     "typescript": "^5.9.3",
     "vite": "^8.3.4",
-    "vue": "^3.5.30",
+    "vue": "^3.5.44",
     "vue-tsc": "^3.3.13",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "oxfmt": "^0.40.0",
-    "oxlint": "^1.55.0",
-    "oxlint-tsgolint": "^0.16.0"
+    "oxfmt": "^0.73.0",
+    "oxlint": "^1.88.0",
+    "oxlint-tsgolint": "^7.0.2004"
   }
 }
