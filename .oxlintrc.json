@@ -388,7 +388,7 @@
     "unicorn/no-accessor-recursion": "warn",
     "unicorn/no-array-callback-reference": "off",
     "unicorn/no-anonymous-default-export": "warn",
-    "unicorn/no-array-for-each": "warn",
+    "unicorn/no-array-for-each": "off",
     "unicorn/no-array-method-this-argument": "warn",
     "unicorn/no-array-reduce": "off",
     "unicorn/no-array-reverse": ["warn", { "allowExpressionStatement": false }],
