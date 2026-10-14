@@ -1,5 +1,6 @@
 {
   "name": "pages",
+  "version": "0.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -15,24 +16,26 @@
     "view-db": "bun --env-file=.env.development drizzle-kit studio"
   },
   "dependencies": {
-    "@libsql/client": "^0.18.0",
+    "@libsql/client": "^0.17.0",
     "@nuxt/icon": "^2.5.1",
     "@picocss/pico": "^2.1.1",
-    "@vueuse/core": "^15.0.0",
+    "@vue.ts/complex-types": "^1.0.0-beta.13",
     "@vueuse/nuxt": "^15.0.0",
-    "drizzle-kit": "^0.31.11",
-    "drizzle-orm": "^0.45.4",
-    "nuxt": "4.3",
-    "nuxt-auth-utils": "^0.5.31",
-    "typescript": "^6.0.3",
-    "vue": "^3.5.43",
-    "zod": "^4.6.7"
+    "drizzle-kit": "^0.31.9",
+    "drizzle-orm": "^0.45.1",
+    "drizzle-zod": "^0.8.3",
+    "nuxt": "^4.3.0",
+    "nuxt-auth-utils": "^0.5.29",
+    "typescript": "^5.9.3",
+    "vite": "^8.0.0",
+    "vue": "^3.5.30",
+    "vue-router": "^5.4.0",
+    "vue-tsc": "^3.2.5",
+    "zod": "^4.3.6"
   },
   "devDependencies": {
-    "@types/node": "^26.6.5",
-    "oxfmt": "^0.72.0",
-    "oxlint": "^1.87.0",
-    "oxlint-tsgolint": "^7.0.2004",
-    "vue-tsc": "^3.3.13"
+    "oxfmt": "^0.40.0",
+    "oxlint": "^1.55.0",
+    "oxlint-tsgolint": "^0.16.0"
   }
 }
