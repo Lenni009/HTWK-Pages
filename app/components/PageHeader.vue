@@ -5,61 +5,46 @@ import ThemeSwitch from './ThemeSwitch.vue';
 const route = useRoute();
 
 const isInfoPage = computed(() => route.meta.isInfoPage);
+const headerSlot = computed(() => (isInfoPage.value ? 'center' : 'start'));
 </script>
 
 <template>
-  <header>
-    <nav class="nav-wrapper">
-      <ul
+  <Toolbar>
+    <template
+      #start
+      v-if="isInfoPage"
+    >
+      <NuxtLink
         v-if="isInfoPage"
-        class="backlink"
+        to="/"
+        >&larr; Zurück zur Hauptseite</NuxtLink
       >
-        <li><NuxtLink to="/">&larr; Zurück zur Hauptseite</NuxtLink></li>
-      </ul>
-      <ul>
-        <li>
-          <NuxtLink
-            class="h1-link"
-            to="/"
-            ><h1 class="m-0">Pages</h1></NuxtLink
-          >
-        </li>
-      </ul>
-      <ul class="action-buttons">
-        <li>
-          <LoginButton />
-        </li>
-        <li>
-          <ThemeSwitch />
-        </li>
-      </ul>
-    </nav>
-  </header>
+    </template>
+    <template #[headerSlot]>
+      <NuxtLink
+        class="h1-link"
+        to="/"
+        ><h1 class="m-0">Pages</h1></NuxtLink
+      >
+    </template>
+    <template #end>
+      <div class="action-buttons">
+        <LoginButton />
+        <ThemeSwitch />
+      </div>
+    </template>
+  </Toolbar>
 </template>
 
 <style scoped>
-.nav-wrapper {
-  flex-wrap: wrap-reverse;
-
-  .action-buttons {
-    align-items: end;
-  }
-}
-
-/* I don't really like using media queries, but it seems necessary to achieve this specific stacking layout with this specific markup */
-@media (max-width: 767px) {
-  .backlink {
-    order: 1;
-  }
-}
-
-@media (max-width: 448px) {
-  .action-buttons {
-    order: 1;
-  }
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .h1-link {
   text-decoration: none;
+  color: inherit;
 }
 </style>

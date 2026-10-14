@@ -9,29 +9,25 @@ async function logout() {
 </script>
 
 <template>
-  <button
+  <Button
     v-if="isLoggedIn"
+    label="Logout"
     @click="logout"
-  >
-    Logout
-  </button>
+  />
 
   <!-- this must be an a tag and not a NuxtLink. NuxtLink throws 404 -->
-  <a
+  <Button
     v-else
     :href="authRoute"
-    class="outline login-button"
-    role="button"
-  >
-    <Icon name="qlementine-icons:user-16" />
-    <span>Login</span>
-  </a>
+    as="a"
+    class="login-button"
+    icon="oi oi-user"
+    label="Login"
+  />
 </template>
 
 <style scoped>
 .login-button {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
+  text-decoration: none;
 }
 </style>
