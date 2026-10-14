@@ -38,7 +38,7 @@ definePageMeta({
         <li>
           GitLab:
           <a
-            href="https://gitlab.dit.htwk-leipzig.de/htwk-software/ssv-abstimmung"
+            href="https://gitlab.dit.htwk-leipzig.de/htwk-software/pages"
             rel="noopener"
             target="_blank"
             >GitLab Repository</a
