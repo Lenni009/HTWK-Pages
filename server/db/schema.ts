@@ -1,0 +1,40 @@
+import { foreignKey, integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { sql } from 'drizzle-orm';
+
+// unique user id (`preferred_username` value from JWT, equals their user abbreviation)
+export const users = sqliteTable('users', {
+  userId: text().primaryKey(),
+});
+
+// projects, their owner and their size in bytes
+export const projects = sqliteTable(
+  'projects',
+  {
+    projectName: text().notNull(),
+    userId: text()
+      .notNull()
+      .references(() => users.userId),
+    size: integer(),
+  },
+  (t) => [primaryKey({ columns: [t.projectName, t.userId] })],
+);
+
+export const apiTokens = sqliteTable(
+  'api_tokens',
+  {
+    tokenHash: text().primaryKey(),
+    userId: text().notNull(),
+    projectName: text().notNull(),
+    createdAt: integer()
+      .notNull()
+      .default(sql`(unixepoch())`),
+    expiresAt: integer(),
+    lastUsed: integer(),
+  },
+  (t) => [
+    foreignKey({
+      columns: [t.userId, t.projectName],
+      foreignColumns: [projects.userId, projects.projectName],
+    }),
+  ],
+);
