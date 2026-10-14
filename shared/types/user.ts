@@ -15,7 +15,7 @@ export const publicUserObj = userNameObj.partial().extend({
 export type PublicUserObj = z.infer<typeof publicUserObj>;
 
 export const keycloakUserData = z.object({
-  name: z.string().trim().nonempty(),
+  preferred_username: z.string().trim().nonempty(),
 });
 export type KeycloakUserData = z.infer<typeof keycloakUserData>;
 
