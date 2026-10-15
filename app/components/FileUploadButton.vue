@@ -5,14 +5,16 @@ import { uploadFiles } from '~/utils/api';
 
 const toast = useToast();
 
-const { files: dirFiles, open: openDir } = useFileDialog({
+const { files, open } = useFileDialog({
   directory: true, // Select directories instead of files if set true
 });
-
-const nodes = computed(() => (dirFiles.value ? fileListToTree(dirFiles.value) : []));
-const nodesToDisplay = computed(() => nodes.value[0]?.children ?? []);
-
 const selectedKey = ref<TreeSelectionKeys>({});
+
+// convert FileList | null to File[]
+const fileArray = computed(() => [...(files.value ?? [])]);
+
+const nodes = computed(() => fileListToTree(fileArray.value));
+const nodesToDisplay = computed(() => nodes.value[0]?.children ?? []);
 
 const selectedEntries = computed(() =>
   Object.entries(selectedKey.value)
@@ -21,7 +23,7 @@ const selectedEntries = computed(() =>
 );
 
 const selectedFiles = computed(() =>
-  [...(dirFiles.value ?? [])].filter((file) => selectedEntries.value.includes(file.webkitRelativePath)),
+  fileArray.value.filter((file) => selectedEntries.value.includes(file.webkitRelativePath)),
 );
 
 async function sendFiles() {
@@ -43,7 +45,7 @@ async function sendFiles() {
 <template>
   <Button
     label="Verzeichnis wählen"
-    @click="openDir()"
+    @click="open()"
   />
 
   <template v-if="nodesToDisplay.length">
