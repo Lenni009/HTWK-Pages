@@ -64,7 +64,7 @@ definePageMeta({
 
   <hr />
 
-  <footer class="footer">
+  <footer>
     <a
       href="https://fsrim.htwk-leipzig.de/der-fachschaftsrat"
       rel="noopener"
@@ -80,11 +80,11 @@ definePageMeta({
 </template>
 
 <style scoped>
-.footer {
-  margin-inline: auto;
+.fsr-logo {
+  margin: 3rem auto;
+  display: block;
   width: 500px;
   max-width: 100%;
-  margin-block: 3rem;
 }
 
 [data-theme='dark'] .fsr-logo {
