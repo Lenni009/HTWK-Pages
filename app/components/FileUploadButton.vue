@@ -32,13 +32,22 @@ async function sendFiles() {
     formData.append('file', file, file.webkitRelativePath);
   }
 
-  await uploadFiles(formData);
-  toast.add({
-    severity: 'success',
-    summary: 'Hochladen erfolgreich',
-    detail: 'Alle Dateien erfolgreich hochgeladen',
-    life: 3000,
-  });
+  try {
+    await uploadFiles(formData);
+    toast.add({
+      severity: 'success',
+      summary: 'Hochladen erfolgreich',
+      detail: 'Alle Dateien erfolgreich hochgeladen',
+      life: 3000,
+    });
+  } catch {
+    toast.add({
+      severity: 'error',
+      summary: 'Hochladen fehlgeschlagen',
+      detail: 'Die Dateien konnten nicht hochgeladen werden',
+      life: 3000,
+    });
+  }
 }
 </script>
 
