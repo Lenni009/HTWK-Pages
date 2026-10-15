@@ -16,8 +16,8 @@ const isValidUrl = computed(() => z.httpUrl().validate(projectUrl.value));
 
 const isDev = import.meta.env.DEV;
 
- // disabled if url is invalid AND we are not in dev
- // If we are in dev, the url is always invalid because `localhost` is not a valid hostname
+// disabled if url is invalid AND we are not in dev
+// If we are in dev, the url is always invalid because `localhost` is not a valid hostname
 const isCreateButtonDisabled = !isValidUrl && !isDev;
 </script>
 
@@ -48,8 +48,9 @@ const isCreateButtonDisabled = !isValidUrl && !isDev;
     <Tag :value="projectUrl" />
 
     <template #footer>
-      <Button label="Projekt erstellen"
-      :disabled="isCreateButtonDisabled"
+      <Button
+        :disabled="isCreateButtonDisabled"
+        label="Projekt erstellen"
       />
       <Button
         label="Abbrechen"
