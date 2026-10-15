@@ -3,6 +3,10 @@ import type { TreeSelectionKeys } from 'openvue/tree';
 import { fileListToTree } from '~/utils/tree';
 import { uploadFiles } from '~/utils/api';
 
+const props = defineProps<{
+  projectName: string;
+}>();
+
 const toast = useToast();
 
 const { files, open } = useFileDialog({
@@ -33,7 +37,7 @@ async function sendFiles() {
   }
 
   try {
-    await uploadFiles(formData);
+    await uploadFiles(formData, props.projectName);
     toast.add({
       severity: 'success',
       summary: 'Hochladen erfolgreich',
@@ -66,7 +70,7 @@ async function sendFiles() {
     />
 
     <Button
-      :disabled="!selectedFiles.length"
+      :disabled="!selectedFiles.length || !projectName"
       label="Hochladen"
       @click="sendFiles()"
     />

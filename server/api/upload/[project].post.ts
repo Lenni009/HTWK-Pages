@@ -9,12 +9,11 @@ export default defineEventHandler(async (event) => {
   const { userId } = event.context;
   if (!userId || typeof userId !== 'string') throw errors.unauthorized;
 
-  const { project: projectName } = await getValidatedRouterParams(
-    event,
-    z.object({ project: z.string().nonempty() }).parse,
-  );
+  const [{ project: projectName }, files] = await Promise.all([
+    getValidatedRouterParams(event, z.object({ project: z.string().nonempty() }).parse),
+    readMultipartFormData(event),
+  ]);
 
-  const files = await readMultipartFormData(event);
   if (!files) throw errors.badRequest;
 
   files.forEach(async ({ filename, data }) => {
