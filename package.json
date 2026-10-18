@@ -24,6 +24,7 @@
     "@vueuse/nuxt": "^15.0.0",
     "drizzle-kit": "^0.31.11",
     "drizzle-orm": "^0.45.4",
+    "drizzle-zod": "^0.8.3",
     "nuxt": "^4.3.0",
     "nuxt-auth-utils": "^0.5.31",
     "openvue": "^1.0.0",
