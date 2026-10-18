@@ -9,3 +9,8 @@ export async function getUsedAccountStorageQuota(userId: string) {
     .where(eq(projects.userId, userId));
   return Number.parseInt(result.at(0)?.value ?? '0');
 }
+
+export async function getProjects(userId: string) {
+  const result = await db.select().from(projects).where(eq(projects.userId, userId));
+  return result;
+}
