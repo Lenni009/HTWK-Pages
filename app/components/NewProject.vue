@@ -7,6 +7,8 @@ const toast = useToast();
 const isModalOpen = ref(false);
 const toggleModal = useToggle(isModalOpen);
 
+const isLoading = ref(false);
+
 const location = useBrowserLocation();
 const projectName = ref('');
 const sanitisedProjectName = computed(() => projectName.value.replaceAll(' ', '_'));
@@ -21,10 +23,13 @@ const isDev = import.meta.env.DEV;
 
 // disabled if url is invalid AND we are not in dev
 // If we are in dev, the url is always invalid because `localhost` is not a valid domain according to zod's domain regex
-const isCreateButtonDisabled = !isValidUrl && !isDev;
+const isCreateButtonDisabled = computed(() => (!isValidUrl.value && !isDev) || isLoading.value);
+
+const loadingIcon = computed(() => (isLoading.value ? 'oi oi-spin oi-spinner' : '')); // only show spinner while loading
 
 async function submitForm() {
   try {
+    isLoading.value = true;
     await createProject(projectName.value);
     toast.add({
       life: 3000,
@@ -40,6 +45,7 @@ async function submitForm() {
       detail: `Der Name ${projectName.value} existiert möglicherweise bereits`,
     });
   }
+  isLoading.value = false;
 }
 
 function closeModal() {
@@ -79,6 +85,8 @@ function closeModal() {
     <template #footer>
       <Button
         :disabled="isCreateButtonDisabled"
+        :icon="loadingIcon"
+        iconPos="right"
         label="Projekt erstellen"
         @click="submitForm()"
       />
