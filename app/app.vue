@@ -5,7 +5,7 @@ const isInfoPage = computed(() => route.meta.isInfoPage);
 </script>
 
 <template>
-  <Toast />
+  <Toast position="top-center" />
   <div class="container">
     <PageHeader />
     <NuxtPage />
