@@ -2,6 +2,8 @@
 import { createProject } from '~/utils/api';
 import { z } from 'zod';
 
+const emit = defineEmits(['create']);
+
 const toast = useToast();
 
 const isModalOpen = ref(false);
@@ -31,6 +33,7 @@ async function submitForm() {
   try {
     isLoading.value = true;
     await createProject(projectName.value);
+    emit('create');
     toast.add({
       life: 3000,
       severity: 'success',
@@ -70,7 +73,7 @@ function closeModal() {
     <template #default>
       <FloatLabel variant="in">
         <InputText
-          v-model="projectName"
+          v-model.trim="projectName"
           :invalid="!isValidUrl"
           id="projectLabel"
           type="text"
