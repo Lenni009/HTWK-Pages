@@ -3,6 +3,7 @@ import { getUsedAccountStorageQuota } from '#server/db/queries';
 import { maxStoragePerUser } from '#shared/variables/file';
 import { projectNameSchemaObject } from '#shared/schema/project';
 import { saveFile } from '#server/utils/files';
+import { updateProjectSize } from '#server/db/updates';
 
 export default defineEventHandler(async (event) => {
   const { userId } = event.context;
@@ -20,6 +21,8 @@ export default defineEventHandler(async (event) => {
   const totalFileSize = files.reduce((acc, cur) => acc + cur.data.byteLength, 0);
   const newAccountSize = accountSize + totalFileSize;
   if (newAccountSize > maxStoragePerUser) throw errors.tooLarge;
+
+  await updateProjectSize(projectName, userId, totalFileSize);
 
   const filesSaved = files.map(async ({ filename, data }) => {
     if (!filename) throw errors.badRequest;
