@@ -22,7 +22,8 @@ export default defineEventHandler(async (event) => {
   const newAccountSize = accountSize + totalFileSize;
   if (newAccountSize > maxStoragePerUser) throw errors.tooLarge;
 
-  await updateProjectSize(projectName, userId, totalFileSize);
+  const updatedProjectdata = await updateProjectSize(projectName, userId, totalFileSize);
+  if (!updatedProjectdata) throw errors.notFound;
 
   const filesSaved = files.map(async ({ filename, data }) => {
     if (!filename) throw errors.badRequest;
@@ -37,4 +38,6 @@ export default defineEventHandler(async (event) => {
   await Promise.all(filesSaved);
   // oxlint-disable-next-line no-magic-numbers
   setResponseStatus(event, 201); // NoSonar
+
+  return updatedProjectdata;
 });
