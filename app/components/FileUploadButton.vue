@@ -3,6 +3,10 @@ import type { TreeSelectionKeys } from 'openvue/tree';
 import { fileListToTree } from '~/utils/tree';
 import { uploadFiles } from '~/utils/api';
 
+const props = defineProps<{
+  projectName: string;
+}>();
+
 const toast = useToast();
 
 const { files, open } = useFileDialog({
@@ -32,13 +36,22 @@ async function sendFiles() {
     formData.append('file', file, file.webkitRelativePath);
   }
 
-  await uploadFiles(formData);
-  toast.add({
-    severity: 'success',
-    summary: 'Hochladen erfolgreich',
-    detail: 'Alle Dateien erfolgreich hochgeladen',
-    life: 3000,
-  });
+  try {
+    await uploadFiles(formData, props.projectName);
+    toast.add({
+      severity: 'success',
+      summary: 'Hochladen erfolgreich',
+      detail: 'Alle Dateien erfolgreich hochgeladen',
+      life: 3000,
+    });
+  } catch {
+    toast.add({
+      severity: 'error',
+      summary: 'Hochladen fehlgeschlagen',
+      detail: 'Die Dateien konnten nicht hochgeladen werden',
+      life: 3000,
+    });
+  }
 }
 </script>
 
@@ -57,7 +70,7 @@ async function sendFiles() {
     />
 
     <Button
-      :disabled="!selectedFiles.length"
+      :disabled="!selectedFiles.length || !projectName"
       label="Hochladen"
       @click="sendFiles()"
     />

@@ -14,7 +14,7 @@ export const projects = sqliteTable(
     userId: text()
       .notNull()
       .references(() => users.userId),
-    size: integer(),
+    size: integer().notNull().default(0),
   },
   (t) => [primaryKey({ columns: [t.projectName, t.userId] })],
 );
@@ -23,6 +23,7 @@ export const apiTokens = sqliteTable(
   'api_tokens',
   {
     tokenHash: text().primaryKey(),
+    tokenName: text().notNull(),
     userId: text().notNull(),
     projectName: text().notNull(),
     createdAt: integer()
