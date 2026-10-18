@@ -1,0 +1,11 @@
+import { eq, sum } from 'drizzle-orm';
+import { db } from './db';
+import { projects } from './schema';
+
+export async function getAccountSize(userId: string) {
+  const result = await db
+    .select({ value: sum(projects.size) })
+    .from(projects)
+    .where(eq(projects.userId, userId));
+  return Number.parseInt(result.at(0)?.value ?? '0');
+}
