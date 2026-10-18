@@ -2,7 +2,7 @@ import { eq, sum } from 'drizzle-orm';
 import { db } from './db';
 import { projects } from './schema';
 
-export async function getAccountSize(userId: string) {
+export async function getUsedAccountStorageQuota(userId: string) {
   const result = await db
     .select({ value: sum(projects.size) })
     .from(projects)

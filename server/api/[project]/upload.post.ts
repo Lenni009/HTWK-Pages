@@ -1,5 +1,5 @@
 import { errors } from '#server/variables/errors';
-import { getAccountSize } from '#server/db/queries';
+import { getUsedAccountStorageQuota } from '#server/db/queries';
 import { maxStoragePerUser } from '#shared/variables/file';
 import { projectNameSchemaObject } from '#shared/schema/project';
 import { saveFile } from '#server/utils/files';
@@ -15,7 +15,8 @@ export default defineEventHandler(async (event) => {
 
   if (!files) throw errors.badRequest;
 
-  const accountSize = await getAccountSize(userId);
+  // enforce storage quota limits
+  const accountSize = await getUsedAccountStorageQuota(userId);
   const totalFileSize = files.reduce((acc, cur) => acc + cur.data.byteLength, 0);
   const newAccountSize = accountSize + totalFileSize;
   if (newAccountSize > maxStoragePerUser) throw errors.tooLarge;
