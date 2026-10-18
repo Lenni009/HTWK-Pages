@@ -1,3 +1,5 @@
+// import { errorMessages } from '@/variables/toastMessages';
+
 export async function createProject(projectName: string) {
   await $fetch(`/api/${projectName}/create`, {
     method: 'POST',
@@ -9,4 +11,14 @@ export async function uploadFiles(formData: FormData, projectName: string) {
     method: 'PUT',
     body: formData,
   });
+}
+
+export async function getCandidates() {
+  const { data, status, refresh } = await useFetch('/api/projects');
+
+  if (!data.value && status.value === 'error') {
+    // toast.add({ summary: errorMessages.projectsLoadFailed, severity: 'error', life: 3000 }); // FIXME: doesn't seem to work with SSR
+  }
+
+  return { data, refresh };
 }
