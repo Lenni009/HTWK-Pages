@@ -16,6 +16,10 @@ export const errors = {
     status: 404,
     statusText: 'Not Found',
   }),
+  conflict: createError({
+    status: 409,
+    statusText: 'Conflict',
+  }),
   tooLarge: createError({
     status: 413,
     statusText: 'Content Too Large',
