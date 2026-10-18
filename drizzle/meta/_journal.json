@@ -22,6 +22,13 @@
       "when": 1792346339861,
       "tag": "0002_grey_human_cannonball",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1792355563808,
+      "tag": "0003_tough_beyonder",
+      "breakpoints": true
     }
   ]
 }

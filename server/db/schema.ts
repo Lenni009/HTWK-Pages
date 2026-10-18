@@ -15,6 +15,12 @@ export const projects = sqliteTable(
       .notNull()
       .references(() => users.userId),
     size: integer().notNull().default(0),
+    createdAt: integer()
+      .notNull()
+      .default(sql`(unixepoch())`),
+    updatedAt: integer()
+      .notNull()
+      .default(sql`(unixepoch())`),
   },
   (t) => [primaryKey({ columns: [t.projectName, t.userId] })],
 );
