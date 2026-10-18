@@ -6,7 +6,7 @@ interface Directory {
   directories: Map<string, Directory>;
 }
 
-export function fileListToTree(fileList: File[]): TreeNode[] {
+export function filesToTree(fileList: File[]): TreeNode[] {
   const root: Directory = {
     files: [],
     directories: new Map(),
