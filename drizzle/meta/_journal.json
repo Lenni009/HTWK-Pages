@@ -15,6 +15,13 @@
       "when": 1792329504756,
       "tag": "0001_tranquil_elektra",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1792346339861,
+      "tag": "0002_grey_human_cannonball",
+      "breakpoints": true
     }
   ]
 }

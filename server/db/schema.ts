@@ -23,6 +23,7 @@ export const apiTokens = sqliteTable(
   'api_tokens',
   {
     tokenHash: text().primaryKey(),
+    tokenName: text().notNull(),
     userId: text().notNull(),
     projectName: text().notNull(),
     createdAt: integer()
