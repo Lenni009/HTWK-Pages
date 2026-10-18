@@ -1,4 +1,4 @@
-import { eq, sum } from 'drizzle-orm';
+import { desc, eq, sum } from 'drizzle-orm';
 import { db } from './db';
 import { projects } from './schema';
 
@@ -11,6 +11,6 @@ export async function getUsedAccountStorageQuota(userId: string) {
 }
 
 export async function getProjects(userId: string) {
-  const result = await db.select().from(projects).where(eq(projects.userId, userId));
+  const result = await db.select().from(projects).where(eq(projects.userId, userId)).orderBy(desc(projects.createdAt));
   return result;
 }
