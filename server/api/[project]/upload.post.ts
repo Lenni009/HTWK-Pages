@@ -1,4 +1,6 @@
 import { errors } from '#server/variables/errors';
+import { getAccountSize } from '#server/db/queries';
+import { maxStoragePerUser } from '#shared/variables/file';
 import { saveFile } from '#server/utils/files';
 import { z } from 'zod';
 
@@ -13,7 +15,12 @@ export default defineEventHandler(async (event) => {
 
   if (!files) throw errors.badRequest;
 
-  files.forEach(async ({ filename, data }) => {
+  const accountSize = await getAccountSize(userId);
+  const totalFileSize = files.reduce((acc, cur) => acc + cur.data.byteLength, 0);
+  const newAccountSize = accountSize + totalFileSize;
+  if (newAccountSize > maxStoragePerUser) throw errors.tooLarge;
+
+  const filesSaved = files.map(async ({ filename, data }) => {
     if (!filename) throw errors.badRequest;
 
     // replace first directory of the path with `userId/projectName`
@@ -23,4 +30,7 @@ export default defineEventHandler(async (event) => {
     const filePath = pathToStoreArr.join('/');
     await saveFile(filePath, data);
   });
+  await Promise.all(filesSaved);
+  // oxlint-disable-next-line no-magic-numbers
+  setResponseStatus(event, 201); // NoSonar
 });
