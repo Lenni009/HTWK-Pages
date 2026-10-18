@@ -1,4 +1,4 @@
-import { keycloakUserData } from '#shared/types/user';
+import { keycloakUserData } from '#shared/schema/user';
 import { storeUser } from '#server/db/inserts';
 
 export default defineOAuthKeycloakEventHandler({
