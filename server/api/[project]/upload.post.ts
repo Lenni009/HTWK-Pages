@@ -1,15 +1,15 @@
 import { errors } from '#server/variables/errors';
 import { getAccountSize } from '#server/db/queries';
 import { maxStoragePerUser } from '#shared/variables/file';
+import { projectNameSchemaObject } from '#shared/schema/project';
 import { saveFile } from '#server/utils/files';
-import { z } from 'zod';
 
 export default defineEventHandler(async (event) => {
   const { userId } = event.context;
   if (!userId || typeof userId !== 'string') throw errors.unauthorized;
 
   const [{ project: projectName }, files] = await Promise.all([
-    getValidatedRouterParams(event, z.object({ project: z.string().nonempty() }).parse),
+    getValidatedRouterParams(event, projectNameSchemaObject.parse),
     readMultipartFormData(event),
   ]);
 
