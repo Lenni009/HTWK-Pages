@@ -8,6 +8,13 @@
       "when": 1792008943879,
       "tag": "0000_sweet_dark_phoenix",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1792329504756,
+      "tag": "0001_tranquil_elektra",
+      "breakpoints": true
     }
   ]
 }
