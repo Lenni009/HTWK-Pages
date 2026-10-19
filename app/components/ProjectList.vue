@@ -97,7 +97,12 @@ const { data: projects, refresh } = await getProjects();
 <style scoped>
 .empty-table {
   text-align: center;
-  font-size: larger;
+  margin-block: 1rem;
+
+  p {
+    font-size: larger;
+    margin-block: inherit;
+  }
 }
 
 .table-header {
