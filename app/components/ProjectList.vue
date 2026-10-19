@@ -53,26 +53,36 @@ const { data: projects, refresh } = await getProjects();
       header="Aktionen"
     >
       <template #body="slotProps">
-        <Button
-          icon="oi oi-pencil"
-          aria-label="Projekt umbenennen"
-          title="Projekt umbenennen"
-        />
-        <Button
-          icon="oi oi-upload"
-          aria-label="Dateien hochladen"
-          title="Dateien hochladen"
-        />
-        <Button
-          icon="oi oi-key"
-          aria-label="API-Schlüssel"
-          title="API-Schlüssel"
-        />
-        <DeleteProject
-          :project-name="slotProps.data.projectName"
-          @delete="refresh()"
-        />
+        <div class="action-buttons">
+          <Button
+            icon="oi oi-pencil"
+            aria-label="Projekt umbenennen"
+            title="Projekt umbenennen"
+          />
+          <Button
+            icon="oi oi-upload"
+            aria-label="Dateien hochladen"
+            title="Dateien hochladen"
+          />
+          <Button
+            icon="oi oi-key"
+            aria-label="API-Schlüssel"
+            title="API-Schlüssel"
+          />
+          <DeleteProject
+            :project-name="slotProps.data.projectName"
+            @delete="refresh()"
+          />
+        </div>
       </template>
     </Column>
   </DataTable>
 </template>
+
+<style scoped>
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+</style>
