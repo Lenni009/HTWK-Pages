@@ -6,18 +6,17 @@ const isInfoPage = computed(() => route.meta.isInfoPage);
 
 <template>
   <Toast position="top-center" />
-  <div class="container">
-    <PageHeader />
-    <NuxtPage />
-    <template v-if="!isInfoPage">
-      <hr />
-      <footer class="footer">
-        <NuxtLink to="/imprint">Impressum</NuxtLink>
-        <span>|</span>
-        <NuxtLink to="/privacy">Datenschutz</NuxtLink>
-      </footer>
-    </template>
-  </div>
+  <ConfirmDialog :draggable="false" />
+  <PageHeader />
+  <NuxtPage />
+  <template v-if="!isInfoPage">
+    <hr />
+    <footer class="footer">
+      <NuxtLink to="/imprint">Impressum</NuxtLink>
+      <span>|</span>
+      <NuxtLink to="/privacy">Datenschutz</NuxtLink>
+    </footer>
+  </template>
 </template>
 
 <style scoped>
