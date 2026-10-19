@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { getCandidates } from '@/utils/api';
+import { getProjects } from '@/utils/api';
 import { unixTimestampSecondsToDate } from '#shared/utils/time';
 
-const { data: projects, refresh } = await getCandidates();
+const { data: projects, refresh } = await getProjects();
 </script>
 
 <template>
@@ -52,7 +52,7 @@ const { data: projects, refresh } = await getCandidates();
       field="actions"
       header="Aktionen"
     >
-      <template #body>
+      <template #body="slotProps">
         <Button
           icon="oi oi-pencil"
           aria-label="Projekt umbenennen"
@@ -68,10 +68,9 @@ const { data: projects, refresh } = await getCandidates();
           aria-label="API-Schlüssel"
           title="API-Schlüssel"
         />
-        <Button
-          icon="oi oi-trash"
-          aria-label="Löschen"
-          title="Löschen"
+        <DeleteProject
+          :project-name="slotProps.data.projectName"
+          @delete="refresh()"
         />
       </template>
     </Column>
