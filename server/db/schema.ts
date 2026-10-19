@@ -42,6 +42,8 @@ export const apiTokens = sqliteTable(
     foreignKey({
       columns: [t.userId, t.projectName],
       foreignColumns: [projects.userId, projects.projectName],
-    }),
+    })
+      .onDelete('cascade')
+      .onUpdate('cascade'),
   ],
 );
