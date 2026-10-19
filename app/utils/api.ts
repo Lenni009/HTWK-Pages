@@ -13,7 +13,7 @@ export async function uploadFiles(formData: FormData, projectName: string) {
   });
 }
 
-export async function getCandidates() {
+export async function getProjects() {
   const { data, status, refresh } = await useFetch('/api/projects');
 
   if (!data.value && status.value === 'error') {
@@ -21,4 +21,10 @@ export async function getCandidates() {
   }
 
   return { data, refresh };
+}
+
+export async function deleteProject(projectName: string) {
+  await $fetch(`/api/${projectName}/delete`, {
+    method: 'DELETE',
+  });
 }
