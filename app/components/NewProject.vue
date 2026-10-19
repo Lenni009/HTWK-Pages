@@ -2,6 +2,10 @@
 import { createProject } from '~/utils/api';
 import { z } from 'zod';
 
+defineProps<{
+  size?: 'small' | 'large';
+}>();
+
 const emit = defineEmits(['create']);
 
 const toast = useToast();
@@ -56,8 +60,9 @@ async function submitForm() {
 
 <template>
   <Button
-    label="Neues Projekt"
+    :size
     icon="oi oi-plus-circle"
+    label="Neues Projekt"
     @click="toggleModal()"
   />
   <Dialog
