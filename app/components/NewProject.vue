@@ -14,6 +14,7 @@ const isModalOpen = ref(false);
 const toggleModal = useToggle(isModalOpen);
 
 const isLoading = ref(false);
+const isDev = import.meta.env.DEV;
 
 const location = useBrowserLocation();
 const projectName = refManualReset('');
@@ -25,13 +26,11 @@ const { user } = useUserSession();
 const userId = computed(() => user.value?.userId);
 
 const projectUrl = computed(() => `${location.value.origin}/${userId.value}/${sanitisedProjectName.value}`); // TODO: read prod url from env vars: https://gitlab.dit.htwk-leipzig.de/htwk-software/pages/-/work_items/6
-const isValidUrl = computed(() => z.httpUrl().validate(projectUrl.value));
-
-const isDev = import.meta.env.DEV;
+const isValidUrl = computed(() => z.httpUrl().validate(projectUrl.value) || isDev);
 
 // disabled if url is invalid AND we are not in dev
 // If we are in dev, the url is always invalid because `localhost` is not a valid domain according to zod's domain regex
-const isCreateButtonDisabled = computed(() => (!isValidUrl.value && !isDev) || isLoading.value);
+const isCreateButtonDisabled = computed(() => !isValidUrl.value || isLoading.value);
 
 const loadingIcon = computed(() => (isLoading.value ? 'oi oi-spin oi-spinner' : '')); // only show spinner while loading
 
