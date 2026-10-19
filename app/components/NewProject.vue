@@ -12,8 +12,10 @@ const toggleModal = useToggle(isModalOpen);
 const isLoading = ref(false);
 
 const location = useBrowserLocation();
-const projectName = ref('');
+const projectName = refManualReset('');
 const sanitisedProjectName = computed(() => projectName.value.replaceAll(' ', '_'));
+
+const resetProjectNameInput = () => projectName.reset();
 
 const { user } = useUserSession();
 const userId = computed(() => user.value?.userId);
@@ -39,7 +41,7 @@ async function submitForm() {
       severity: 'success',
       summary: `${projectName.value} erfolgreich erstellt`,
     });
-    closeModal();
+    toggleModal();
   } catch {
     toast.add({
       life: 3000,
@@ -49,11 +51,6 @@ async function submitForm() {
     });
   }
   isLoading.value = false;
-}
-
-function closeModal() {
-  projectName.value = ''; // reset input
-  toggleModal(false); // closes modal
 }
 </script>
 
@@ -69,34 +66,42 @@ function closeModal() {
     :draggable="false"
     header="Neues Projekt anlegen"
     modal
+    @hide="resetProjectNameInput()"
   >
     <template #default>
-      <FloatLabel variant="in">
-        <InputText
-          v-model.trim="projectName"
-          :invalid="!isValidUrl"
-          id="projectLabel"
-          type="text"
-          fluid
-        />
-        <label for="projectLabel">Projektname</label>
-      </FloatLabel>
-      <p>Die Seite wird unter folgender URL erreichbar sein:</p>
-      <Tag :value="projectUrl" />
+      <form
+        id="newProject"
+        @submit.prevent="submitForm()"
+      >
+        <FloatLabel variant="in">
+          <InputText
+            v-model.trim="projectName"
+            :invalid="!isValidUrl"
+            id="projectLabel"
+            type="text"
+            autofocus
+            fluid
+          />
+          <label for="projectLabel">Projektname</label>
+        </FloatLabel>
+        <p>Die Seite wird unter folgender URL erreichbar sein:</p>
+        <Tag :value="projectUrl" />
+      </form>
     </template>
 
     <template #footer>
       <Button
         :disabled="isCreateButtonDisabled"
         :icon="loadingIcon"
+        form="newProject"
         iconPos="right"
         label="Projekt erstellen"
-        @click="submitForm()"
+        type="submit"
       />
       <Button
         label="Abbrechen"
         severity="secondary"
-        @click="closeModal()"
+        @click="toggleModal()"
       />
     </template>
   </Dialog>
