@@ -7,7 +7,7 @@ const { loggedIn: isLoggedIn, clear } = useUserSession();
 
 async function logout() {
   await clear();
-  globalThis.location.href = "https://example.com"; // TODO: redirect to landing page
+  globalThis.location.href = 'https://example.com'; // TODO: redirect to landing page
 }
 </script>
 
