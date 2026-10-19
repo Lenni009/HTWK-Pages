@@ -11,8 +11,23 @@ const { data: projects, refresh } = await getProjects();
     dataKey="name"
     removableSort
   >
+    <template #empty>
+      <div class="empty-table">
+        <p>Noch keine Projekte erstellt.</p>
+        <NewProject
+          size="large"
+          @create="refresh()"
+        />
+      </div>
+    </template>
     <template #header>
-      <NewProject @create="refresh()" />
+      <div class="table-header">
+        <h2>Meine Projekte</h2>
+        <NewProject
+          v-if="projects?.length"
+          @create="refresh()"
+        />
+      </div>
     </template>
     <Column
       field="projectName"
@@ -80,6 +95,23 @@ const { data: projects, refresh } = await getProjects();
 </template>
 
 <style scoped>
+.empty-table {
+  text-align: center;
+  font-size: larger;
+}
+
+.table-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: space-between;
+  align-items: center;
+
+  & > * {
+    margin: 0;
+  }
+}
+
 .action-buttons {
   display: flex;
   flex-wrap: wrap;
