@@ -22,5 +22,5 @@ export async function saveFile(relativePath: string, content: Buffer) {
 
 export async function deleteDirectory(relativePath: string) {
   const dirPath = validatePath(relativePath);
-  await rm(dirPath, { recursive: true });
+  await rm(dirPath, { recursive: true, force: true });
 }
