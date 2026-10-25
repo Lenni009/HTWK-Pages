@@ -25,6 +25,9 @@ export default defineEventHandler(async (event) => {
   const updatedProjectdata = await updateProjectSize(projectName, userId, totalFileSize);
   if (!updatedProjectdata) throw errors.notFound;
 
+  const projectDirName = `${userId}/${projectName}`;
+  await deleteDirectory(projectDirName);
+
   const filesSaved = files.map(async ({ filename, data }) => {
     if (!filename) throw errors.badRequest;
 
