@@ -28,3 +28,10 @@ export async function deleteProject(projectName: string) {
     method: 'DELETE',
   });
 }
+
+export async function renameProject(oldName: string, newName: string) {
+  await $fetch(`/api/${oldName}/rename`, {
+    method: 'POST',
+    body: { project: newName }, // using this not quite intuitive name to be able to re-use the zod schema
+  });
+}

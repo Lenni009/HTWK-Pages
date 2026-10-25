@@ -86,10 +86,9 @@ const byteToKB = (byte: number) => (byte / 1024).toFixed(2);
     >
       <template #body="slotProps">
         <div class="action-buttons">
-          <Button
-            icon="oi oi-pencil"
-            aria-label="Projekt umbenennen"
-            title="Projekt umbenennen"
+          <RenameButton
+            :project-name="slotProps.data.projectName"
+            @rename="refresh()"
           />
           <Button
             icon="oi oi-upload"
