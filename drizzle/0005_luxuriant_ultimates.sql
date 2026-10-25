@@ -11,7 +11,7 @@ CREATE TABLE `__new_api_tokens` (
 	FOREIGN KEY (`user_id`,`project_name`) REFERENCES `projects`(`user_id`,`project_name`) ON UPDATE cascade ON DELETE cascade
 );
 --> statement-breakpoint
-INSERT INTO `__new_api_tokens`("token_id", "token_hash", "token_name", "user_id", "project_name", "created_at", "expires_at", "last_used") SELECT "token_id", "token_hash", "token_name", "user_id", "project_name", "created_at", "expires_at", "last_used" FROM `api_tokens`;--> statement-breakpoint
+INSERT INTO `__new_api_tokens`("token_hash", "token_name", "user_id", "project_name", "created_at", "expires_at", "last_used") SELECT "token_hash", "token_name", "user_id", "project_name", "created_at", "expires_at", "last_used" FROM `api_tokens`;--> statement-breakpoint
 DROP TABLE `api_tokens`;--> statement-breakpoint
 ALTER TABLE `__new_api_tokens` RENAME TO `api_tokens`;--> statement-breakpoint
 PRAGMA foreign_keys=ON;--> statement-breakpoint
