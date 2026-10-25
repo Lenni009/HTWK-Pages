@@ -60,9 +60,7 @@ const byteToKB = (byte: number) => (byte / 1024).toFixed(2);
       header="Größe"
       sortable
     >
-      <template #body="slotProps">
-        {{ byteToKB(slotProps.data.size) }} KB
-      </template>
+      <template #body="slotProps">{{ byteToKB(slotProps.data.size) }} KB</template>
     </Column>
     <Column
       field="createdAt"
