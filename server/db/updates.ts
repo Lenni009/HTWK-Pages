@@ -11,3 +11,12 @@ export async function updateProjectSize(projectName: string, userId: string, new
     .returning({ size: projects.size, updatedAt: projects.updatedAt });
   return projectData.at(0);
 }
+
+export async function renameProject(oldName: string, newName: string, userId: string) {
+  const projectData = await db
+    .update(projects)
+    .set({ projectName: newName })
+    .where(and(eq(projects.projectName, oldName), eq(projects.userId, userId)))
+    .returning({ projectName: projects.projectName, size: projects.size });
+  return projectData.at(0);
+}

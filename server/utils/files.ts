@@ -1,5 +1,5 @@
 import { dirname, resolve, sep } from 'node:path';
-import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, rename, rm, writeFile } from 'node:fs/promises';
 import { errors } from '#server/variables/errors';
 import { uploadDir } from '../variables/file';
 
@@ -23,4 +23,10 @@ export async function saveFile(relativePath: string, content: Buffer) {
 export async function deleteDirectory(relativePath: string) {
   const dirPath = validatePath(relativePath);
   await rm(dirPath, { recursive: true, force: true });
+}
+
+export async function moveDirectory(from: string, to: string) {
+  const oldPath = validatePath(from);
+  const newPath = validatePath(to);
+  await rename(oldPath, newPath);
 }
