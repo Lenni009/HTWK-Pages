@@ -36,12 +36,12 @@ const loadingIcon = computed(() => (isLoading.value ? 'oi oi-spin oi-spinner' : 
 async function submitForm() {
   try {
     isLoading.value = true;
-    await renameProject(props.projectName, newProjectName.value);
+    await renameProject(props.projectName, sanitisedInput.value);
     emit('rename');
     toast.add({
       life: 3000,
       severity: 'success',
-      summary: `${props.projectName} erfolgreich zu ${newProjectName.value} umbenannt`,
+      summary: `${props.projectName} erfolgreich zu ${sanitisedInput.value} umbenannt`,
     });
     toggleModal();
   } catch {
@@ -49,7 +49,7 @@ async function submitForm() {
       life: 3000,
       severity: 'error',
       summary: 'Projekt konnte nicht umbenannt werden',
-      detail: `Der Name ${newProjectName.value} existiert möglicherweise bereits`,
+      detail: `Der Name ${sanitisedInput.value} existiert möglicherweise bereits`,
     });
   }
   isLoading.value = false;
