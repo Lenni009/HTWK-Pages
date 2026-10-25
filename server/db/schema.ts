@@ -28,7 +28,8 @@ export const projects = sqliteTable(
 export const apiTokens = sqliteTable(
   'api_tokens',
   {
-    tokenHash: text().primaryKey(),
+    tokenId: integer().primaryKey({ autoIncrement: true }),
+    tokenHash: text().unique(),
     tokenName: text().notNull(),
     userId: text().notNull(),
     projectName: text().notNull(),
