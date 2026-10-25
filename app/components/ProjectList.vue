@@ -90,10 +90,9 @@ const byteToKB = (byte: number) => (byte / 1024).toFixed(2);
             :project-name="slotProps.data.projectName"
             @rename="refresh()"
           />
-          <Button
-            icon="oi oi-upload"
-            aria-label="Dateien hochladen"
-            title="Dateien hochladen"
+          <UploadHandleButton
+            :project-name="slotProps.data.projectName"
+            @upload="refresh()"
           />
           <Button
             icon="oi oi-key"

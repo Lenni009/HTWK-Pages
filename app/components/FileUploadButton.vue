@@ -6,7 +6,14 @@ const props = defineProps<{
   filesToUpload: File[];
 }>();
 
+const emit = defineEmits(['upload']);
+
 const toast = useToast();
+
+const isLoading = ref(false);
+const loadingIcon = computed(() => (isLoading.value ? 'oi oi-spin oi-spinner' : '')); // only show spinner while loading
+
+const isUploadButtonDisabled = computed(() => !props.filesToUpload.length || isLoading.value || !props.projectName);
 
 async function sendFiles() {
   const formData = new FormData();
@@ -15,7 +22,9 @@ async function sendFiles() {
   }
 
   try {
+    isLoading.value = true;
     await uploadFiles(formData, props.projectName);
+    emit('upload');
     toast.add({
       severity: 'success',
       summary: 'Hochladen erfolgreich',
@@ -29,13 +38,16 @@ async function sendFiles() {
       detail: 'Die Dateien konnten nicht hochgeladen werden',
       life: 3000,
     });
+    isLoading.value = false;
   }
 }
 </script>
 
 <template>
   <Button
-    :disabled="!filesToUpload.length || !projectName"
+    :disabled="isUploadButtonDisabled"
+    :icon="loadingIcon"
+    iconPos="right"
     label="Hochladen"
     @click="sendFiles()"
   />

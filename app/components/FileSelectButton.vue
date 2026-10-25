@@ -1,18 +1,14 @@
 <script setup lang="ts">
-const props = defineProps<{
-  projectName: string;
-}>();
-
-const toast = useToast();
-
 const { files, open } = useFileDialog({
   directory: true, // Select directories instead of files if set true
 });
 
+const model = defineModel<File[]>();
+
 // convert FileList | null to File[]
 const fileArray = computed(() => [...(files.value ?? [])]);
 
-const selectedFiles = ref<File[]>([]);
+syncRefs(fileArray, model);
 </script>
 
 <template>
@@ -21,15 +17,5 @@ const selectedFiles = ref<File[]>([]);
     aria-label="Dateien hochladen"
     title="Dateien hochladen"
     @click="open()"
-  />
-
-  <FileTree
-    v-model="selectedFiles"
-    :files="fileArray"
-  />
-
-  <FileUploadButton
-    :files-to-upload="selectedFiles"
-    :project-name
   />
 </template>
