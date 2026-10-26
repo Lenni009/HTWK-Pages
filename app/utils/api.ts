@@ -36,7 +36,7 @@ export async function renameProject(oldName: string, newName: string) {
   });
 }
 
-export async function getApiKeysForProject(projectName:string) {
+export async function getApiKeysForProject(projectName: string) {
   const { data, status, refresh } = await useFetch(`/api/${projectName}/keys/`);
 
   if (!data.value && status.value === 'error') {
@@ -46,3 +46,16 @@ export async function getApiKeysForProject(projectName:string) {
   return { data, refresh };
 }
 
+export async function createToken(projectName: string, tokenName: string, expiresAt: number | null) {
+  await $fetch(`/api/${projectName}/keys/create`, {
+    method: 'POST',
+    body: { tokenName, expiresAt },
+  });
+}
+
+export async function revokeToken(projectName: string, tokenId: number) {
+  await $fetch(`/api/${projectName}/keys/revoke`, {
+    method: 'DELETE',
+    body: { tokenId },
+  });
+}
