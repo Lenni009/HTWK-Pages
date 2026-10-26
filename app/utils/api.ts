@@ -35,3 +35,14 @@ export async function renameProject(oldName: string, newName: string) {
     body: { project: newName }, // using this not quite intuitive name to be able to re-use the zod schema
   });
 }
+
+export async function getApiKeysForProject(projectName:string) {
+  const { data, status, refresh } = await useFetch(`/api/${projectName}/keys/`);
+
+  if (!data.value && status.value === 'error') {
+    // toast.add({ summary: errorMessages.projectsLoadFailed, severity: 'error', life: 3000 }); // FIXME: doesn't seem to work with SSR
+  }
+
+  return { data, refresh };
+}
+
