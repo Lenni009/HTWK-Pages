@@ -4,10 +4,10 @@ import { maxStoragePerUser } from '#shared/variables/file';
 import { projectNameSchemaObject } from '#shared/schema/project';
 import { saveFile } from '#server/utils/files';
 import { updateProjectSize } from '#server/db/updates';
+import { validateUserId } from '#server/utils/userId';
 
 export default defineEventHandler(async (event) => {
-  const { userId } = event.context;
-  if (!userId || typeof userId !== 'string') throw errors.unauthorized;
+  const { userId } = validateUserId(event.context);
 
   const [{ project: projectName }, files] = await Promise.all([
     getValidatedRouterParams(event, projectNameSchemaObject.parse),

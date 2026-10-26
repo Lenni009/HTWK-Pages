@@ -1,10 +1,9 @@
-import { errors } from '#server/variables/errors';
 import { getProjectTokens } from '#server/db/queries';
-import { projectNameSchemaObject } from '~~/shared/schema/project';
+import { projectNameSchemaObject } from '#shared/schema/project';
+import { validateUserId } from '#server/utils/userId';
 
 export default defineEventHandler(async (event) => {
-  const { userId } = event.context;
-  if (!userId || typeof userId !== 'string') throw errors.unauthorized;
+  const { userId } = validateUserId(event.context);
 
   const { project: projectName } = await getValidatedRouterParams(event, projectNameSchemaObject.parse);
 

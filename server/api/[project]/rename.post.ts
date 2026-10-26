@@ -2,10 +2,10 @@ import { errors } from '#server/variables/errors';
 import { moveDirectory } from '#server/utils/files';
 import { projectNameSchemaObject } from '#shared/schema/project';
 import { renameProject } from '#server/db/updates';
+import { validateUserId } from '#server/utils/userId';
 
 export default defineEventHandler(async (event) => {
-  const { userId } = event.context;
-  if (!userId || typeof userId !== 'string') throw errors.unauthorized;
+  const { userId } = validateUserId(event.context);
 
   const [{ project: oldName }, { project: newName }] = await Promise.all([
     getValidatedRouterParams(event, projectNameSchemaObject.parse),

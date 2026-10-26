@@ -1,10 +1,9 @@
-import { errors } from '#server/variables/errors';
 import { getProjects } from '#server/db/queries';
 import { publicProjectSchemaArr } from '../db/schema/db';
+import { validateUserId } from '../utils/userId';
 
 export default defineEventHandler(async (event) => {
-  const { userId } = event.context;
-  if (!userId || typeof userId !== 'string') throw errors.unauthorized;
+  const { userId } = validateUserId(event.context);
 
   const projects = await getProjects(userId);
 
