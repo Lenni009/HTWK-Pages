@@ -16,7 +16,9 @@ minDate.setDate(minDate.getDate() + 1);
 
 const isTokenCreateButtonDisabled = computed(() => !tokenName.value);
 
-async function addToken() {}
+async function addToken() {
+  // TODO: implement me
+}
 </script>
 
 <template>
@@ -101,6 +103,15 @@ async function addToken() {}
         >
           <template #body="slotProps">
             <NuxtTime :datetime="unixTimestampSecondsToDate(slotProps.data.lastUsed)" />
+          </template>
+        </Column>
+        <Column header="Aktionen">
+          <template>
+            <div>
+              <!-- TODO: implement me -->
+              <Button label="Rotieren" />
+              <Button label="Löschen" />
+            </div>
           </template>
         </Column>
       </DataTable>
