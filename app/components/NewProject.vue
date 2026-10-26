@@ -95,17 +95,18 @@ async function submitForm() {
 
     <template #footer>
       <Button
+        label="Abbrechen"
+        severity="contrast"
+        variant="outlined"
+        @click="toggleModal()"
+      />
+      <Button
         :disabled="isCreateButtonDisabled"
         :icon="loadingIcon"
         form="newProject"
         iconPos="right"
         label="Projekt erstellen"
         type="submit"
-      />
-      <Button
-        label="Abbrechen"
-        severity="secondary"
-        @click="toggleModal()"
       />
     </template>
   </Dialog>

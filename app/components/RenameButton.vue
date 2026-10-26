@@ -95,17 +95,18 @@ async function submitForm() {
 
     <template #footer>
       <Button
+        label="Abbrechen"
+        severity="contrast"
+        variant="outlined"
+        @click="toggleModal()"
+      />
+      <Button
         :disabled="isRenameButtonDisabled"
         :icon="loadingIcon"
         form="renameProject"
         iconPos="right"
         label="Projekt umbenennen"
         type="submit"
-      />
-      <Button
-        label="Abbrechen"
-        severity="secondary"
-        @click="toggleModal()"
       />
     </template>
   </Dialog>

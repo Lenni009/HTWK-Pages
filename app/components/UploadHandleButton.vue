@@ -45,15 +45,16 @@ function afterUpload() {
     </template>
 
     <template #footer>
+      <Button
+        label="Abbrechen"
+        severity="contrast"
+        variant="outlined"
+        @click="toggleModal()"
+      />
       <FileUploadButton
         :files-to-upload="selectedFiles"
         :project-name
         @upload="afterUpload()"
-      />
-      <Button
-        label="Abbrechen"
-        severity="secondary"
-        @click="toggleModal()"
       />
     </template>
   </Dialog>
