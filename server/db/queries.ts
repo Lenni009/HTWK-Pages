@@ -1,6 +1,6 @@
-import { desc, eq, sum } from 'drizzle-orm';
+import { and, desc, eq, sum } from 'drizzle-orm';
+import { apiTokens, projects } from './schema';
 import { db } from './db';
-import { projects } from './schema';
 
 export async function getUsedAccountStorageQuota(userId: string) {
   const result = await db
@@ -12,5 +12,20 @@ export async function getUsedAccountStorageQuota(userId: string) {
 
 export async function getProjects(userId: string) {
   const result = await db.select().from(projects).where(eq(projects.userId, userId)).orderBy(desc(projects.createdAt));
+  return result;
+}
+
+export async function getProjectTokens(projectName: string, userId: string) {
+  const result = await db
+    .select({
+      tokenId: apiTokens.tokenId,
+      tokenName: apiTokens.tokenName,
+      createdAt: apiTokens.createdAt,
+      expiresAt: apiTokens.expiresAt,
+      lastUsed: apiTokens.lastUsed,
+    })
+    .from(apiTokens)
+    .where(and(eq(apiTokens.projectName, projectName), eq(apiTokens.userId, userId)))
+    .orderBy(desc(apiTokens.createdAt));
   return result;
 }
