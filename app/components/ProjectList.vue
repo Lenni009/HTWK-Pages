@@ -20,7 +20,7 @@ const byteToKB = (byte: number) => (byte / 1024).toFixed(2);
     removableSort
   >
     <template #empty>
-      <div class="empty-table">
+      <div class="empty-table text-center">
         <p>Noch keine Projekte erstellt.</p>
         <NewProject
           size="large"
@@ -94,11 +94,7 @@ const byteToKB = (byte: number) => (byte / 1024).toFixed(2);
             :project-name="slotProps.data.projectName"
             @upload="refresh()"
           />
-          <Button
-            icon="oi oi-key"
-            aria-label="API-Schlüssel"
-            title="API-Schlüssel"
-          />
+          <TokenManagerButton :project-name="slotProps.data.projectName" />
           <DeleteProject
             :project-name="slotProps.data.projectName"
             @delete="refresh()"
@@ -111,7 +107,6 @@ const byteToKB = (byte: number) => (byte / 1024).toFixed(2);
 
 <style scoped>
 .empty-table {
-  text-align: center;
   margin-block: 1rem;
 
   p {
