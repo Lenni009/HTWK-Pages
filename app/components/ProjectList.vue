@@ -41,7 +41,7 @@ const byteToKB = (byte: number) => (byte / 1024).toFixed(2);
       field="projectName"
       header="Name"
       sortable
-    ></Column>
+    />
     <Column
       field="url"
       header="URL"
@@ -80,10 +80,7 @@ const byteToKB = (byte: number) => (byte / 1024).toFixed(2);
         <NuxtTime :datetime="unixTimestampSecondsToDate(slotProps.data.updatedAt)" />
       </template>
     </Column>
-    <Column
-      field="actions"
-      header="Aktionen"
-    >
+    <Column header="Aktionen">
       <template #body="slotProps">
         <div class="action-buttons">
           <RenameButton
