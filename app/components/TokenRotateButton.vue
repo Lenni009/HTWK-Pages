@@ -16,7 +16,7 @@ const toast = useToast();
 
 function confirmRotate() {
   confirm.require({
-    message: `Möchtest du wirklich den API-Token "${props.tokenName}" rotieren? Diese Aktion kann nicht rückgängig gemacht werden. Tools, die von diesem Token abhängig sind, funktionieren dann nicht mehr.`,
+    message: `Möchtest du den API-Token "${props.tokenName}" wirklich rotieren? Diese Aktion kann nicht rückgängig gemacht werden. Tools, die von diesem Token abhängig sind, funktionieren dann nicht mehr.`,
     header: 'Token rotieren',
     icon: 'oi oi-exclamation-triangle',
     rejectLabel: 'Abbrechen',
@@ -26,7 +26,7 @@ function confirmRotate() {
       outlined: true,
     },
     acceptProps: {
-      label: 'Löschen',
+      label: 'Rotieren',
       severity: 'danger',
     },
     async accept() {
@@ -55,8 +55,8 @@ function confirmRotate() {
 <template>
   <Button
     v-tooltip="'Token rotieren'"
-    icon="oi oi-sync"
     aria-label="Token rotieren"
+    icon="oi oi-sync"
     @click="confirmRotate()"
   />
 </template>
