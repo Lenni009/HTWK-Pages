@@ -1,12 +1,25 @@
 import { assembleToken, generateApiKey } from '#server/utils/token';
 import { apiTokenIdObjSchema } from '#server/schema/token';
-import { rotateToken } from '#server/db/updates';
+import { errors } from '#server/variables/errors';
+import { projectNameSchemaObject } from '#shared/schema/project';
+import { revokeToken } from '#server/db/updates';
+import { storeToken } from '#server/db/inserts';
 
 export default defineEventHandler(async (event) => {
-  const { tokenId } = await readValidatedBody(event, apiTokenIdObjSchema.parse);
+  const { userId } = validateUserId(event.context);
 
-  const { apiKey, keyHash } = await generateApiKey();
-  await rotateToken(tokenId, keyHash);
+  const [{ project: projectName }, { tokenId }] = await Promise.all([
+    getValidatedRouterParams(event, projectNameSchemaObject.parse),
+    readValidatedBody(event, apiTokenIdObjSchema.parse),
+  ]);
+
+  const [oldTokenData, { apiKey, keyHash }] = await Promise.all([
+    revokeToken(tokenId, projectName, userId),
+    generateApiKey(),
+  ]);
+  if (!oldTokenData) throw errors.notFound;
+
+  await storeToken(projectName, userId, oldTokenData.tokenName, oldTokenData.expiresAt, keyHash);
 
   const apiToken = assembleToken(tokenId, apiKey);
   return { apiToken };
