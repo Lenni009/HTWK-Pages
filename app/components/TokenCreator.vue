@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { createToken } from '~/utils/api';
+import { dateToUnixTimestampSeconds } from '#shared/utils/time';
 
 const props = defineProps<{
   projectName: string;
@@ -11,7 +12,9 @@ const isLoading = ref(false);
 
 const tokenName = ref('');
 const expirationDate = ref<Date | null>(null);
-const expirationUnixTimestamp = computed(() => expirationDate.value?.valueOf() ?? null);
+const expirationTimestampInSeconds = computed(() =>
+  expirationDate.value instanceof Date ? dateToUnixTimestampSeconds(expirationDate.value) : null,
+);
 
 const minDate = new Date();
 minDate.setDate(minDate.getDate() + 1);
@@ -23,7 +26,7 @@ const loadingIcon = computed(() => `oi ${isLoading.value ? 'oi-spin oi-spinner' 
 async function addToken() {
   // TODO: implement fully
   try {
-    await createToken(props.projectName, tokenName.value, expirationUnixTimestamp.value);
+    await createToken(props.projectName, tokenName.value, expirationTimestampInSeconds.value);
     emit('create');
   } catch {}
 }
