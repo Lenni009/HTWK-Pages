@@ -56,6 +56,7 @@ function confirmRevoke() {
     aria-label="Token widerrufen"
     icon="oi oi-trash"
     severity="danger"
+    variant="outlined"
     @click="confirmRevoke()"
   />
 </template>
