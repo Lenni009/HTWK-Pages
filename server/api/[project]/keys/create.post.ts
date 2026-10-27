@@ -16,7 +16,7 @@ export default defineEventHandler(async (event) => {
   const { apiKey, keyHash } = await generateApiKey();
   const tokenDetails = await storeToken(projectName, userId, tokenName, expiresAt, keyHash);
 
-  if (!tokenDetails) throw errors.badRequest;
+  if (!tokenDetails) throw errors.internalServerError;
 
   const apiToken = `${tokenDetails.tokenId}_${apiKey}`;
   return { tokenName, apiToken };
