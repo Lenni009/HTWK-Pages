@@ -5,3 +5,12 @@
 .text-center {
   text-align: center;
 }
+
+/* confirm-dialog styles need to be here because the element lives outside of other components, so scoped styles don't work */
+.confirm-dialog-wrapper {
+  max-width: 40rem;
+}
+
+.confirm-dialog-message {
+  text-wrap: balance;
+}

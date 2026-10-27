@@ -6,7 +6,13 @@ const isInfoPage = computed(() => route.meta.isInfoPage);
 
 <template>
   <Toast position="top-center" />
-  <ConfirmDialog :draggable="false" />
+  <ConfirmDialog
+    :draggable="false"
+    :pt="{
+      root: { class: 'confirm-dialog-wrapper' },
+      message: { class: 'confirm-dialog-message' },
+    }"
+  />
   <PageHeader />
   <NuxtPage />
   <template v-if="!isInfoPage">
