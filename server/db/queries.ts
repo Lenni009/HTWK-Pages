@@ -1,4 +1,4 @@
-import { and, desc, eq, sum } from 'drizzle-orm';
+import { and, desc, eq, gt, sum } from 'drizzle-orm';
 import { apiTokens, projects } from './schema';
 import { db } from './db';
 
@@ -35,4 +35,19 @@ export async function getProjectTokens(projectName: string, userId: string) {
     )
     .orderBy(desc(apiTokens.createdAt));
   return result;
+}
+
+export async function getTokenData(tokenId: number, tokenHash: string) {
+  const result = await db
+    .select()
+    .from(apiTokens)
+    .where(
+      and(
+        eq(apiTokens.tokenId, tokenId),
+        eq(apiTokens.tokenHash, tokenHash),
+        eq(apiTokens.isRevoked, false), // token must not be revoked
+        gt(apiTokens.expiresAt, getCurrentUnixTimestampInSeconds()), // token must not have expired
+      ),
+    );
+  return result.at(0);
 }
