@@ -26,7 +26,7 @@ const { user } = useUserSession();
 const userId = computed(() => user.value?.userId);
 
 const projectUrl = computed(() => `${location.value.origin}/${userId.value}/${sanitisedProjectName.value}`); // TODO: read prod url from env vars: https://gitlab.dit.htwk-leipzig.de/htwk-software/pages/-/work_items/6
-const isValidUrl = computed(() => z.httpUrl().validate(projectUrl.value) || isDev);
+const isValidUrl = computed(() => z.httpUrl().validate(projectUrl.value) || isDev); // TODO: remove isDev when url is loaded from env var
 
 // disabled if url is invalid AND we are not in dev
 // If we are in dev, the url is always invalid because `localhost` is not a valid domain according to zod's domain regex
