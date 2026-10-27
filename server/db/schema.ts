@@ -38,6 +38,7 @@ export const apiTokens = sqliteTable(
       .default(sql`(unixepoch())`),
     expiresAt: integer(),
     lastUsed: integer(),
+    isRevoked: integer({ mode: 'boolean' }).notNull().default(false),
   },
   (t) => [
     foreignKey({
