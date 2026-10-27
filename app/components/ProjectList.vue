@@ -123,10 +123,4 @@ const byteToKB = (byte: number) => (byte / 1024).toFixed(2);
     margin: 0;
   }
 }
-
-.action-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
 </style>
