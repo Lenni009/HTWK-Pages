@@ -25,7 +25,14 @@ export async function getProjectTokens(projectName: string, userId: string) {
       lastUsed: apiTokens.lastUsed,
     })
     .from(apiTokens)
-    .where(and(eq(apiTokens.projectName, projectName), eq(apiTokens.userId, userId)))
+    .where(
+      and(
+        eq(apiTokens.projectName, projectName),
+        eq(apiTokens.userId, userId),
+        eq(apiTokens.isRevoked, false), // token must not be revoked
+        gt(apiTokens.expiresAt, getCurrentUnixTimestampInSeconds()), // token must not have expired
+      ),
+    )
     .orderBy(desc(apiTokens.createdAt));
   return result;
 }
