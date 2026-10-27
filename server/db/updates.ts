@@ -21,6 +21,11 @@ export async function renameProject(oldName: string, newName: string, userId: st
   return projectData.at(0);
 }
 
-export async function rotateToken(tokenId: number, newTokenHash: string) {
-  await db.update(apiTokens).set({ tokenHash: newTokenHash }).where(eq(apiTokens.tokenId, tokenId));
+export async function revokeToken(tokenId: number, projectName: string, userId: string) {
+  const removedTokenData = await db
+    .update(apiTokens)
+    .set({ isRevoked: true })
+    .where(and(eq(apiTokens.tokenId, tokenId), eq(apiTokens.userId, userId), eq(apiTokens.projectName, projectName)))
+    .returning({ tokenName: apiTokens.tokenName, expiresAt: apiTokens.expiresAt });
+  return removedTokenData.at(0);
 }
