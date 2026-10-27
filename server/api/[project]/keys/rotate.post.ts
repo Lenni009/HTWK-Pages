@@ -19,8 +19,9 @@ export default defineEventHandler(async (event) => {
   ]);
   if (!oldTokenData) throw errors.notFound;
 
-  await storeToken(projectName, userId, oldTokenData.tokenName, oldTokenData.expiresAt, keyHash);
+  const newTokenData = await storeToken(projectName, userId, oldTokenData.tokenName, oldTokenData.expiresAt, keyHash);
+  if (!newTokenData) throw errors.internalServerError;
 
-  const apiToken = assembleToken(tokenId, apiKey);
+  const apiToken = assembleToken(newTokenData.tokenId, apiKey);
   return { apiToken };
 });
