@@ -50,7 +50,11 @@ const { data: keys, refresh } = await getApiKeysForProject(props.projectName);
           sortable
         >
           <template #body="slotProps">
-            <NuxtTime :datetime="unixTimestampSecondsToDate(slotProps.data.expiresAt)" />
+            <NuxtTime
+              v-if="slotProps.data.expiresAt"
+              :datetime="unixTimestampSecondsToDate(slotProps.data.expiresAt)"
+            />
+            <span v-else>-</span>
           </template>
         </Column>
         <Column
@@ -59,15 +63,28 @@ const { data: keys, refresh } = await getApiKeysForProject(props.projectName);
           sortable
         >
           <template #body="slotProps">
-            <NuxtTime :datetime="unixTimestampSecondsToDate(slotProps.data.lastUsed)" />
+            <NuxtTime
+              v-if="slotProps.data.lastUsed"
+              :datetime="unixTimestampSecondsToDate(slotProps.data.lastUsed)"
+            />
+            <span v-else>-</span>
           </template>
         </Column>
         <Column header="Aktionen">
-          <template>
-            <div>
-              <!-- TODO: implement me -->
-              <Button label="Rotieren" />
-              <Button label="Löschen" />
+          <template #body="slotProps">
+            <div class="action-buttons">
+              <TokenRotateButton
+                :project-name="slotProps.data.projectName"
+                :token-id="slotProps.data.tokenId"
+                :token-name="slotProps.data.tokenName"
+                @rotate="refresh()"
+              />
+              <TokenRevokeButton
+                :project-name="slotProps.data.projectName"
+                :token-id="slotProps.data.tokenId"
+                :token-name="slotProps.data.tokenName"
+                @revoke="refresh()"
+              />
             </div>
           </template>
         </Column>
