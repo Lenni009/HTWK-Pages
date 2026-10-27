@@ -16,7 +16,7 @@ const toast = useToast();
 
 function confirmRotate() {
   confirm.require({
-    message: ` Möchtest du wirklich den API-Token "${props.tokenName}" rotieren? Diese Aktion kann nicht rückgängig gemacht werden. Tools, die von diesem Token abhängig sind, funktionieren dann nicht mehr.`,
+    message: `Möchtest du wirklich den API-Token "${props.tokenName}" rotieren? Diese Aktion kann nicht rückgängig gemacht werden. Tools, die von diesem Token abhängig sind, funktionieren dann nicht mehr.`,
     header: 'Token rotieren',
     icon: 'oi oi-exclamation-triangle',
     rejectLabel: 'Abbrechen',
