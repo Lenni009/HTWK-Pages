@@ -1,7 +1,7 @@
 import { and, eq } from 'drizzle-orm';
+import { apiTokens, projects } from './schema';
 import { db } from './db';
 import { getCurrentUnixTimestampInSeconds } from '#shared/utils/time';
-import { projects } from './schema';
 
 export async function updateProjectSize(projectName: string, userId: string, newSize: number) {
   const projectData = await db
@@ -19,4 +19,8 @@ export async function renameProject(oldName: string, newName: string, userId: st
     .where(and(eq(projects.projectName, oldName), eq(projects.userId, userId)))
     .returning({ projectName: projects.projectName, size: projects.size });
   return projectData.at(0);
+}
+
+export async function rotateToken(tokenId: number, newTokenHash: string) {
+  await db.update(apiTokens).set({ tokenHash: newTokenHash }).where(eq(apiTokens.tokenId, tokenId));
 }
