@@ -47,10 +47,12 @@ export async function getApiKeysForProject(projectName: string) {
 }
 
 export async function createToken(projectName: string, tokenName: string, expiresAt: number | null) {
-  await $fetch(`/api/${projectName}/keys/create`, {
+  const tokenData = await $fetch(`/api/${projectName}/keys/create`, {
     method: 'POST',
     body: { tokenName, expiresAt },
   });
+
+  return tokenData;
 }
 
 export async function revokeToken(projectName: string, tokenId: number) {
@@ -61,8 +63,10 @@ export async function revokeToken(projectName: string, tokenId: number) {
 }
 
 export async function rotateToken(projectName: string, tokenId: number) {
-  await $fetch(`/api/${projectName}/keys/rotate`, {
+  const tokenData = await $fetch(`/api/${projectName}/keys/rotate`, {
     method: 'POST',
     body: { tokenId },
   });
+
+  return tokenData;
 }
