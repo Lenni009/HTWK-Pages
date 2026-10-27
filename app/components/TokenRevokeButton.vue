@@ -52,7 +52,7 @@ function confirmRevoke() {
 
 <template>
   <Button
-    v-tooltip="'Token widerrufen'"
+    v-tooltip.top="'Token widerrufen'"
     aria-label="Token widerrufen"
     icon="oi oi-trash"
     severity="danger"

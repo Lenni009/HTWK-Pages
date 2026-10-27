@@ -54,7 +54,7 @@ function confirmRotate() {
 
 <template>
   <Button
-    v-tooltip="'Token rotieren'"
+    v-tooltip.top="'Token rotieren'"
     aria-label="Token rotieren"
     icon="oi oi-sync"
     @click="confirmRotate()"
