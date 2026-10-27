@@ -5,3 +5,5 @@ export async function generateApiKey() {
 
   return { apiKey, keyHash };
 }
+
+export const assembleToken = (tokenId: number, apiKey: string) => `${tokenId}_${apiKey}`;
