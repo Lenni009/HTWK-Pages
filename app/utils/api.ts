@@ -59,3 +59,10 @@ export async function revokeToken(projectName: string, tokenId: number) {
     body: { tokenId },
   });
 }
+
+export async function rotateToken(projectName: string, tokenId: number) {
+  await $fetch(`/api/${projectName}/keys/rotate`, {
+    method: 'POST',
+    body: { tokenId },
+  });
+}
