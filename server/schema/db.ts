@@ -1,5 +1,5 @@
 import { createSelectSchema } from 'drizzle-zod';
-import { projects } from '../schema';
+import { projects } from '../db/schema';
 
 const selectProjectSchema = createSelectSchema(projects);
 

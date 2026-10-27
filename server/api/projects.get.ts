@@ -1,5 +1,5 @@
 import { getProjects } from '#server/db/queries';
-import { publicProjectSchemaArr } from '../db/schema/db';
+import { publicProjectSchemaArr } from '../schema/db';
 import { validateUserId } from '../utils/userId';
 
 export default defineEventHandler(async (event) => {
