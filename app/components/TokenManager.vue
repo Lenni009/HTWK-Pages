@@ -74,13 +74,13 @@ const { data: keys, refresh } = await getApiKeysForProject(props.projectName);
           <template #body="slotProps">
             <div class="action-buttons">
               <TokenRotateButton
-                :project-name="slotProps.data.projectName"
+                :project-name="props.projectName"
                 :token-id="slotProps.data.tokenId"
                 :token-name="slotProps.data.tokenName"
                 @rotate="refresh()"
               />
               <TokenRevokeButton
-                :project-name="slotProps.data.projectName"
+                :project-name="props.projectName"
                 :token-id="slotProps.data.tokenId"
                 :token-name="slotProps.data.tokenName"
                 @revoke="refresh()"
