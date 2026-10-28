@@ -57,8 +57,7 @@ function confirmRotate() {
     v-tooltip.top="'Token rotieren'"
     aria-label="Token rotieren"
     icon="oi oi-sync"
-    severity="danger"
-    variant="outlined"
+    severity="contrast"
     @click="confirmRotate()"
   />
 </template>
