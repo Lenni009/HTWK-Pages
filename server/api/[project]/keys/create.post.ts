@@ -8,12 +8,12 @@ import { validateUserId } from '#server/utils/userId';
 export default defineEventHandler(async (event) => {
   const { userId } = validateUserId(event.context);
 
-  const [{ project: projectName }, { tokenName, expiresAt }] = await Promise.all([
+  const [{ project: projectName }, { tokenName, expiresAt }, { apiKey, keyHash }] = await Promise.all([
     getValidatedRouterParams(event, projectNameSchemaObject.parse),
     readValidatedBody(event, tokenRequest.parse),
+    generateApiKey(),
   ]);
 
-  const { apiKey, keyHash } = await generateApiKey();
   const tokenDetails = await storeToken(projectName, userId, tokenName, expiresAt, keyHash);
 
   if (!tokenDetails) throw errors.internalServerError;
