@@ -22,11 +22,23 @@ const toggleModal = useToggle(isModalOpen);
     header="API-Token"
     modal
   >
-    <template #default>
-      <TokenManager
-        v-if="isModalOpen"
-        :project-name
-      />
-    </template>
+    <div class="dialog-content">
+      <div class="token-manager-modal-wrapper">
+        <TokenManager
+          v-if="isModalOpen"
+          :project-name
+        />
+      </div>
+    </div>
   </Dialog>
 </template>
+
+<style scoped>
+.dialog-content {
+  display: grid; /* this is necessary for the overflow to work. Only `grid` works, all other display values don't */
+
+  .token-manager-modal-wrapper {
+    overflow-x: auto; /* this cannot be merged into the class above */
+  }
+}
+</style>
