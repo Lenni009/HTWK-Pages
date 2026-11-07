@@ -30,7 +30,7 @@ const byteToKB = (byte: number) => (byte / 1024).toFixed(2);
     </template>
     <template #header>
       <div class="table-header">
-        <h2>Meine Projekte</h2>
+        <h2 class="m-0">Meine Projekte</h2>
         <NewProject
           v-if="projects?.length"
           @create="refresh()"
@@ -118,9 +118,5 @@ const byteToKB = (byte: number) => (byte / 1024).toFixed(2);
   gap: 0.5rem;
   justify-content: space-between;
   align-items: center;
-
-  & > * {
-    margin: 0;
-  }
 }
 </style>
