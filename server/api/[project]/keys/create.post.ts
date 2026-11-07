@@ -19,5 +19,5 @@ export default defineEventHandler(async (event) => {
   if (!tokenDetails) throw errors.internalServerError;
 
   const apiToken = `${tokenDetails.tokenId}_${apiKey}`;
-  return { tokenName, apiToken };
+  return { apiToken };
 });
