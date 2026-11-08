@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { authRoute } from '@/variables/auth';
 
-const router = useRouter();
-
 const { loggedIn: isLoggedIn, clear } = useUserSession();
+
+const config = useRuntimeConfig();
 
 async function logout() {
   await clear();
-  globalThis.location.href = 'https://example.com'; // TODO: redirect to landing page
+  globalThis.location.href = `https://${config.public.landingPageUrl}`;
 }
 </script>
 

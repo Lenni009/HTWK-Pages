@@ -5,11 +5,12 @@ import { unixTimestampSecondsToDate } from '#shared/utils/time';
 
 const { data: projects, refresh } = await getProjects();
 
+const config = useRuntimeConfig();
+
 const { user } = useUserSession();
 const userId = computed(() => user.value?.userId ?? '');
-const location = useBrowserLocation();
 
-const getProjectUrl = (projectName: string) => `${location.value.origin}/${userId.value}/${projectName}`; // TODO: read prod url from env vars: https://gitlab.dit.htwk-leipzig.de/htwk-software/pages/-/work_items/6
+const getProjectUrl = (projectName: string) => `https://${config.public.landingPageUrl}/${userId.value}/${projectName}`;
 </script>
 
 <template>

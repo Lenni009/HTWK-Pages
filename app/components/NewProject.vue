@@ -14,9 +14,8 @@ const isModalOpen = ref(false);
 const toggleModal = useToggle(isModalOpen);
 
 const isLoading = ref(false);
-const isDev = import.meta.env.DEV;
 
-const location = useBrowserLocation();
+const config = useRuntimeConfig();
 const projectName = refManualReset('');
 const sanitisedProjectName = computed(() => projectName.value.replaceAll(' ', '_'));
 
@@ -25,8 +24,10 @@ const resetProjectNameInput = () => projectName.reset();
 const { user } = useUserSession();
 const userId = computed(() => user.value?.userId);
 
-const projectUrl = computed(() => `${location.value.origin}/${userId.value}/${sanitisedProjectName.value}`); // TODO: read prod url from env vars: https://gitlab.dit.htwk-leipzig.de/htwk-software/pages/-/work_items/6
-const isValidUrl = computed(() => z.httpUrl().validate(projectUrl.value) || isDev); // TODO: remove isDev when url is loaded from env var
+const projectUrl = computed(
+  () => `https://${config.public.landingPageUrl}/${userId.value}/${sanitisedProjectName.value}`,
+);
+const isValidUrl = computed(() => z.httpUrl().validate(projectUrl.value));
 
 // disabled if url is invalid AND we are not in dev
 // If we are in dev, the url is always invalid because `localhost` is not a valid domain according to zod's domain regex
