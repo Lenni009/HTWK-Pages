@@ -5,19 +5,24 @@ const isInfoPage = computed(() => route.meta.isInfoPage);
 </script>
 
 <template>
-  <Toast />
-  <div class="container">
-    <PageHeader />
-    <NuxtPage />
-    <template v-if="!isInfoPage">
-      <hr />
-      <footer class="footer">
-        <NuxtLink to="/imprint">Impressum</NuxtLink>
-        <span>|</span>
-        <NuxtLink to="/privacy">Datenschutz</NuxtLink>
-      </footer>
-    </template>
-  </div>
+  <Toast position="top-center" />
+  <ConfirmDialog
+    :draggable="false"
+    :pt="{
+      root: { class: 'confirm-dialog-wrapper' },
+      message: { class: 'confirm-dialog-message' },
+    }"
+  />
+  <PageHeader />
+  <NuxtPage />
+  <template v-if="!isInfoPage">
+    <hr />
+    <footer class="footer">
+      <NuxtLink to="/imprint">Impressum</NuxtLink>
+      <span>|</span>
+      <NuxtLink to="/privacy">Datenschutz</NuxtLink>
+    </footer>
+  </template>
 </template>
 
 <style scoped>

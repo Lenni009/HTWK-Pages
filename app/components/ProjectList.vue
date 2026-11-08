@@ -1,0 +1,121 @@
+<script setup lang="ts">
+import { formatFileSize } from '~/utils/filesize';
+import { getProjects } from '@/utils/api';
+import { unixTimestampSecondsToDate } from '#shared/utils/time';
+
+const { data: projects, refresh } = await getProjects();
+
+const { user } = useUserSession();
+const userId = computed(() => user.value?.userId ?? '');
+const location = useBrowserLocation();
+
+const getProjectUrl = (projectName: string) => `${location.value.origin}/${userId.value}/${projectName}`; // TODO: read prod url from env vars: https://gitlab.dit.htwk-leipzig.de/htwk-software/pages/-/work_items/6
+</script>
+
+<template>
+  <DataTable
+    :value="projects"
+    dataKey="name"
+    removableSort
+  >
+    <template #empty>
+      <div class="empty-table text-center">
+        <p>Noch keine Projekte erstellt.</p>
+        <NewProject
+          size="large"
+          @create="refresh()"
+        />
+      </div>
+    </template>
+    <template #header>
+      <div class="table-header">
+        <h2 class="m-0">Meine Projekte</h2>
+        <NewProject
+          v-if="projects?.length"
+          @create="refresh()"
+        />
+      </div>
+    </template>
+    <Column
+      field="projectName"
+      header="Name"
+      sortable
+    />
+    <Column
+      field="url"
+      header="URL"
+      sortable
+    >
+      <template #body="slotProps">
+        <a
+          :href="getProjectUrl(slotProps.data.projectName)"
+          target="_blank"
+          >{{ getProjectUrl(slotProps.data.projectName) }}</a
+        >
+      </template>
+    </Column>
+    <Column
+      field="size"
+      header="Größe"
+      sortable
+    >
+      <template #body="slotProps">{{ formatFileSize(slotProps.data.size) }}</template>
+    </Column>
+    <Column
+      field="createdAt"
+      header="Erstellt"
+      sortable
+    >
+      <template #body="slotProps">
+        <NuxtTime :datetime="unixTimestampSecondsToDate(slotProps.data.createdAt)" />
+      </template>
+    </Column>
+    <Column
+      field="updatedAt"
+      header="Aktualisiert"
+      sortable
+    >
+      <template #body="slotProps">
+        <NuxtTime :datetime="unixTimestampSecondsToDate(slotProps.data.updatedAt)" />
+      </template>
+    </Column>
+    <Column header="Aktionen">
+      <template #body="slotProps">
+        <div class="action-buttons">
+          <RenameButton
+            :project-name="slotProps.data.projectName"
+            @rename="refresh()"
+          />
+          <UploadHandleButton
+            :project-name="slotProps.data.projectName"
+            @upload="refresh()"
+          />
+          <TokenManagerButton :project-name="slotProps.data.projectName" />
+          <DeleteProject
+            :project-name="slotProps.data.projectName"
+            @delete="refresh()"
+          />
+        </div>
+      </template>
+    </Column>
+  </DataTable>
+</template>
+
+<style scoped>
+.empty-table {
+  margin-block: 1rem;
+
+  p {
+    font-size: larger;
+    margin-block: inherit;
+  }
+}
+
+.table-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: space-between;
+  align-items: center;
+}
+</style>

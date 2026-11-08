@@ -15,6 +15,12 @@ export const projects = sqliteTable(
       .notNull()
       .references(() => users.userId),
     size: integer().notNull().default(0),
+    createdAt: integer()
+      .notNull()
+      .default(sql`(unixepoch())`),
+    updatedAt: integer()
+      .notNull()
+      .default(sql`(unixepoch())`),
   },
   (t) => [primaryKey({ columns: [t.projectName, t.userId] })],
 );
@@ -22,7 +28,8 @@ export const projects = sqliteTable(
 export const apiTokens = sqliteTable(
   'api_tokens',
   {
-    tokenHash: text().primaryKey(),
+    tokenId: integer().primaryKey({ autoIncrement: true }),
+    tokenHash: text().unique(),
     tokenName: text().notNull(),
     userId: text().notNull(),
     projectName: text().notNull(),
@@ -31,11 +38,14 @@ export const apiTokens = sqliteTable(
       .default(sql`(unixepoch())`),
     expiresAt: integer(),
     lastUsed: integer(),
+    isRevoked: integer({ mode: 'boolean' }).notNull().default(false),
   },
   (t) => [
     foreignKey({
       columns: [t.userId, t.projectName],
       foreignColumns: [projects.userId, projects.projectName],
-    }),
+    })
+      .onDelete('cascade')
+      .onUpdate('cascade'),
   ],
 );

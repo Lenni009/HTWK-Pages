@@ -22,6 +22,34 @@
       "when": 1792346339861,
       "tag": "0002_grey_human_cannonball",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1792355563808,
+      "tag": "0003_tough_beyonder",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1792439036169,
+      "tag": "0004_overconfident_carnage",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1792967573579,
+      "tag": "0005_luxuriant_ultimates",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1793136753669,
+      "tag": "0006_abnormal_supreme_intelligence",
+      "breakpoints": true
     }
   ]
 }

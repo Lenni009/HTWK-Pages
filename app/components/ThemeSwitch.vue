@@ -11,7 +11,9 @@ const icon = computed(() => `oi oi-${isMounted.value && isDark.value ? 'sun' : '
   <Button
     :icon
     aria-label="Farbschema ändern"
+    severity="contrast"
     title="Farbschema ändern"
+    variant="outlined"
     @click="toggleDark()"
   />
 </template>

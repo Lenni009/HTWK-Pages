@@ -1,5 +1,5 @@
 <template>
   <main>
-    <NewProject />
+    <ProjectList />
   </main>
 </template>

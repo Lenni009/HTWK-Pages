@@ -37,12 +37,6 @@ const headerSlot = computed(() => (isInfoPage.value ? 'center' : 'start'));
 </template>
 
 <style scoped>
-.action-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
 .h1-link {
   text-decoration: none;
   color: inherit;

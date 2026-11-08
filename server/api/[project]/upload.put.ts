@@ -3,10 +3,11 @@ import { getUsedAccountStorageQuota } from '#server/db/queries';
 import { maxStoragePerUser } from '#shared/variables/file';
 import { projectNameSchemaObject } from '#shared/schema/project';
 import { saveFile } from '#server/utils/files';
+import { updateProjectSize } from '#server/db/updates';
+import { validateUserId } from '#server/utils/userId';
 
 export default defineEventHandler(async (event) => {
-  const { userId } = event.context;
-  if (!userId || typeof userId !== 'string') throw errors.unauthorized;
+  const { userId } = validateUserId(event.context);
 
   const [{ project: projectName }, files] = await Promise.all([
     getValidatedRouterParams(event, projectNameSchemaObject.parse),
@@ -21,6 +22,12 @@ export default defineEventHandler(async (event) => {
   const newAccountSize = accountSize + totalFileSize;
   if (newAccountSize > maxStoragePerUser) throw errors.tooLarge;
 
+  const updatedProjectdata = await updateProjectSize(projectName, userId, totalFileSize);
+  if (!updatedProjectdata) throw errors.notFound;
+
+  const projectDirName = `${userId}/${projectName}`;
+  await deleteDirectory(projectDirName);
+
   const filesSaved = files.map(async ({ filename, data }) => {
     if (!filename) throw errors.badRequest;
 
@@ -34,4 +41,6 @@ export default defineEventHandler(async (event) => {
   await Promise.all(filesSaved);
   // oxlint-disable-next-line no-magic-numbers
   setResponseStatus(event, 201); // NoSonar
+
+  return updatedProjectdata;
 });

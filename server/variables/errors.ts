@@ -24,4 +24,8 @@ export const errors = {
     status: 413,
     statusText: 'Content Too Large',
   }),
+  internalServerError: createError({
+    status: 500,
+    statusText: 'Internal server error',
+  }),
 } as const;
