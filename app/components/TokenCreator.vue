@@ -10,6 +10,8 @@ const emit = defineEmits<{
   create: [token: string];
 }>();
 
+const toast = useToast();
+
 const op = useTemplateRef('popover');
 const toggle = (event: Event) => op.value?.toggle(event);
 
@@ -29,12 +31,17 @@ const isTokenCreateButtonDisabled = computed(() => !tokenName.value || isLoading
 const loadingIcon = computed(() => `oi ${isLoading.value ? 'oi-spin oi-spinner' : 'oi-plus'}`); // only show spinner while loading
 
 async function addToken() {
-  // TODO: implement fully
   try {
     const tokenData = await createToken(props.projectName, tokenName.value, expirationTimestampInSeconds.value);
     emit('create', tokenData.apiToken);
     op.value?.hide(); // close popover
-  } catch {}
+  } catch {
+    toast.add({
+      life: 3000,
+      severity: 'error',
+      summary: 'Token konnte nicht erstellt werden',
+    });
+  }
 }
 </script>
 
