@@ -15,9 +15,8 @@ const isModalOpen = ref(false);
 const toggleModal = useToggle(isModalOpen);
 
 const isLoading = ref(false);
-const isDev = import.meta.env.DEV;
 
-const location = useBrowserLocation();
+const config = useRuntimeConfig();
 
 const newProjectName = refManualReset(props.projectName);
 const resetInput = () => newProjectName.reset();
@@ -26,8 +25,8 @@ const sanitisedInput = computed(() => newProjectName.value.replaceAll(' ', '_'))
 const { user } = useUserSession();
 const userId = computed(() => user.value?.userId);
 
-const projectUrl = computed(() => `${location.value.origin}/${userId.value}/${sanitisedInput.value}`); // TODO: read prod url from env vars: https://gitlab.dit.htwk-leipzig.de/htwk-software/pages/-/work_items/6
-const isValidUrl = computed(() => z.httpUrl().validate(projectUrl.value) || isDev);
+const projectUrl = computed(() => `https://${config.public.landingPageUrl}/${userId.value}/${sanitisedInput.value}`);
+const isValidUrl = computed(() => z.httpUrl().validate(projectUrl.value));
 
 const isRenameButtonDisabled = computed(() => !isValidUrl.value || isLoading.value);
 

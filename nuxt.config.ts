@@ -24,4 +24,10 @@ export default defineNuxtConfig({
       },
     },
   },
+
+  runtimeConfig: {
+    public: {
+      landingPageUrl: '',
+    },
+  },
 });
