@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatFileSize } from '~/utils/filesize';
 import { getProjects } from '@/utils/api';
 import { unixTimestampSecondsToDate } from '#shared/utils/time';
 
@@ -9,8 +10,6 @@ const userId = computed(() => user.value?.userId ?? '');
 const location = useBrowserLocation();
 
 const getProjectUrl = (projectName: string) => `${location.value.origin}/${userId.value}/${projectName}`; // TODO: read prod url from env vars: https://gitlab.dit.htwk-leipzig.de/htwk-software/pages/-/work_items/6
-
-const byteToKB = (byte: number) => (byte / 1024).toFixed(2);
 </script>
 
 <template>
@@ -60,7 +59,7 @@ const byteToKB = (byte: number) => (byte / 1024).toFixed(2);
       header="Größe"
       sortable
     >
-      <template #body="slotProps">{{ byteToKB(slotProps.data.size) }} KB</template>
+      <template #body="slotProps">{{ formatFileSize(slotProps.data.size) }}</template>
     </Column>
     <Column
       field="createdAt"
