@@ -9,9 +9,9 @@ const toggleModal = useToggle(isModalOpen);
 
 <template>
   <Button
+    v-tooltip.top="'API-Token'"
     icon="oi oi-key"
     aria-label="API-Token"
-    title="API-Token"
     @click="toggleModal()"
   />
 

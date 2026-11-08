@@ -58,9 +58,9 @@ async function submitForm() {
 
 <template>
   <Button
+    v-tooltip.top="'Umbenennen'"
     icon="oi oi-pencil"
     aria-label="Projekt umbenennen"
-    title="Projekt umbenennen"
     @click="toggleModal()"
   />
 

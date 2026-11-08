@@ -13,9 +13,9 @@ syncRefs(fileArray, model);
 
 <template>
   <Button
+    v-tooltip.top="'Dateien hochladen'"
     icon="oi oi-upload"
     aria-label="Dateien hochladen"
-    title="Dateien hochladen"
     @click="open()"
   />
 </template>

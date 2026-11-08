@@ -52,10 +52,10 @@ function confirmDelete() {
 
 <template>
   <Button
+    v-tooltip.top="'Löschen'"
     aria-label="Löschen"
     icon="oi oi-trash"
     severity="danger"
-    title="Löschen"
     @click="confirmDelete()"
   />
 </template>
