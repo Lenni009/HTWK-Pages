@@ -77,14 +77,20 @@ async function submitForm() {
         @submit.prevent="submitForm()"
       >
         <FloatLabel variant="in">
-          <InputText
-            v-model.trim="newProjectName"
-            :invalid="!isValidUrl"
-            id="projectLabel"
-            type="text"
-            autofocus
-            fluid
-          />
+          <IconField>
+            <InputText
+              v-model.trim="newProjectName"
+              :invalid="!isValidUrl"
+              id="projectLabel"
+              type="text"
+              autofocus
+              fluid
+            />
+            <InputIcon
+              v-if="!isValidUrl"
+              class="oi oi-exclamation-circle error-icon"
+            />
+          </IconField>
           <label for="projectLabel">Neuer Projektname</label>
         </FloatLabel>
         <p>Die Seite wird unter folgender URL erreichbar sein:</p>
@@ -110,3 +116,9 @@ async function submitForm() {
     </template>
   </Dialog>
 </template>
+
+<style scoped>
+.error-icon {
+  --p-iconfield-icon-color: var(--p-floatlabel-invalid-color);
+}
+</style>
