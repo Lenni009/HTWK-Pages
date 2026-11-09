@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { FilterMatchMode } from '@openvue/core/api';
 import { formatFileSize } from '~/utils/filesize';
 import { getProjects } from '@/utils/api';
 import { unixTimestampSecondsToDate } from '#shared/utils/time';
@@ -11,30 +12,53 @@ const { user } = useUserSession();
 const userId = computed(() => user.value?.userId ?? '');
 
 const getProjectUrl = (projectName: string) => `https://${config.public.landingPageUrl}/${userId.value}/${projectName}`;
+
+const filters = ref({
+  projectName: { value: null, matchMode: FilterMatchMode.CONTAINS },
+});
 </script>
 
 <template>
   <DataTable
+    v-model:filters="filters"
+    :rows="10"
     :value="projects"
-    dataKey="name"
+    dataKey="projectName"
+    paginator
     removableSort
   >
     <template #empty>
       <div class="empty-table text-center">
-        <p>Noch keine Projekte erstellt.</p>
-        <NewProject
-          size="large"
-          @create="refresh()"
-        />
+        <template v-if="projects?.length">
+          <p>Keine Projekte gefunden</p>
+        </template>
+        <template v-else>
+          <p>Noch keine Projekte erstellt.</p>
+          <NewProject
+            size="large"
+            @create="refresh()"
+          />
+        </template>
       </div>
     </template>
+
     <template #header>
       <div class="table-header">
         <h2 class="m-0">Meine Projekte</h2>
-        <NewProject
-          v-if="projects?.length"
-          @create="refresh()"
-        />
+
+        <template v-if="projects?.length">
+          <search>
+            <IconField>
+              <InputIcon class="oi oi-search" />
+              <InputText
+                v-model="filters.projectName.value"
+                placeholder="Durchsuchen"
+              />
+            </IconField>
+          </search>
+
+          <NewProject @create="refresh()" />
+        </template>
       </div>
     </template>
     <Column
