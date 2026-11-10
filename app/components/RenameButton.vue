@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { renameProject } from '~/utils/api';
-import { useToast } from 'openvue/usetoast';
-import { z } from 'zod';
+import { validateUrl } from '#shared/schema/url';
 
 const props = defineProps<{
   projectName: string;
@@ -20,13 +19,13 @@ const config = useRuntimeConfig();
 
 const newProjectName = refManualReset(props.projectName);
 const resetInput = () => newProjectName.reset();
-const sanitisedInput = computed(() => newProjectName.value.replaceAll(' ', '_'));
+const sanitisedInput = computed(() => newProjectName.value.trim().toLowerCase().replaceAll(' ', '_'));
 
 const { user } = useUserSession();
 const userId = computed(() => user.value?.userId);
 
 const projectUrl = computed(() => `https://${config.public.landingPageUrl}/${userId.value}/${sanitisedInput.value}`);
-const isValidUrl = computed(() => z.httpUrl().validate(projectUrl.value));
+const isValidUrl = computed(() => validateUrl(projectUrl.value, sanitisedInput.value));
 
 const isRenameButtonDisabled = computed(() => !isValidUrl.value || isLoading.value);
 

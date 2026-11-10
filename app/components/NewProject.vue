@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { createProject } from '~/utils/api';
-import { z } from 'zod';
+import { validateUrl } from '#shared/schema/url';
 
 defineProps<{
   size?: 'small' | 'large';
@@ -17,7 +17,7 @@ const isLoading = ref(false);
 
 const config = useRuntimeConfig();
 const projectName = refManualReset('');
-const sanitisedProjectName = computed(() => projectName.value.replaceAll(' ', '_'));
+const sanitisedProjectName = computed(() => projectName.value.trim().toLowerCase().replaceAll(' ', '_'));
 
 const resetProjectNameInput = () => projectName.reset();
 
@@ -27,7 +27,7 @@ const userId = computed(() => user.value?.userId);
 const projectUrl = computed(
   () => `https://${config.public.landingPageUrl}/${userId.value}/${sanitisedProjectName.value}`,
 );
-const isValidUrl = computed(() => z.httpUrl().validate(projectUrl.value));
+const isValidUrl = computed(() => validateUrl(projectUrl.value, sanitisedProjectName.value));
 
 // disabled if url is invalid AND we are not in dev
 // If we are in dev, the url is always invalid because `localhost` is not a valid domain according to zod's domain regex
