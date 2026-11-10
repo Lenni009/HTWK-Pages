@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { createProject } from '~/utils/api';
-import { z } from 'zod';
+import { validateUrl } from '#shared/schema/url';
 
 defineProps<{
   size?: 'small' | 'large';
@@ -17,7 +17,7 @@ const isLoading = ref(false);
 
 const config = useRuntimeConfig();
 const projectName = refManualReset('');
-const sanitisedProjectName = computed(() => projectName.value.replaceAll(' ', '_'));
+const sanitisedProjectName = computed(() => projectName.value.trim().toLowerCase().replaceAll(' ', '_'));
 
 const resetProjectNameInput = () => projectName.reset();
 
@@ -27,7 +27,7 @@ const userId = computed(() => user.value?.userId);
 const projectUrl = computed(
   () => `https://${config.public.landingPageUrl}/${userId.value}/${sanitisedProjectName.value}`,
 );
-const isValidUrl = computed(() => z.httpUrl().validate(projectUrl.value));
+const isValidUrl = computed(() => validateUrl(projectUrl.value, sanitisedProjectName.value));
 
 // disabled if url is invalid AND we are not in dev
 // If we are in dev, the url is always invalid because `localhost` is not a valid domain according to zod's domain regex
@@ -79,14 +79,20 @@ async function submitForm() {
         @submit.prevent="submitForm()"
       >
         <FloatLabel variant="in">
-          <InputText
-            v-model.trim="projectName"
-            :invalid="!isValidUrl"
-            id="projectLabel"
-            type="text"
-            autofocus
-            fluid
-          />
+          <IconField>
+            <InputText
+              v-model.trim="projectName"
+              :invalid="!isValidUrl"
+              id="projectLabel"
+              type="text"
+              autofocus
+              fluid
+            />
+            <InputIcon
+              v-if="!isValidUrl"
+              class="oi oi-exclamation-circle error-icon"
+            />
+          </IconField>
           <label for="projectLabel">Projektname</label>
         </FloatLabel>
         <p>Die Seite wird unter folgender URL erreichbar sein:</p>
@@ -112,3 +118,9 @@ async function submitForm() {
     </template>
   </Dialog>
 </template>
+
+<style scoped>
+.error-icon {
+  --p-iconfield-icon-color: var(--p-floatlabel-invalid-color);
+}
+</style>

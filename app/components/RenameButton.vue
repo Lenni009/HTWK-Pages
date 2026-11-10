@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { renameProject } from '~/utils/api';
-import { useToast } from 'openvue/usetoast';
-import { z } from 'zod';
+import { validateUrl } from '#shared/schema/url';
 
 const props = defineProps<{
   projectName: string;
@@ -20,13 +19,13 @@ const config = useRuntimeConfig();
 
 const newProjectName = refManualReset(props.projectName);
 const resetInput = () => newProjectName.reset();
-const sanitisedInput = computed(() => newProjectName.value.replaceAll(' ', '_'));
+const sanitisedInput = computed(() => newProjectName.value.trim().toLowerCase().replaceAll(' ', '_'));
 
 const { user } = useUserSession();
 const userId = computed(() => user.value?.userId);
 
 const projectUrl = computed(() => `https://${config.public.landingPageUrl}/${userId.value}/${sanitisedInput.value}`);
-const isValidUrl = computed(() => z.httpUrl().validate(projectUrl.value));
+const isValidUrl = computed(() => validateUrl(projectUrl.value, sanitisedInput.value));
 
 const isRenameButtonDisabled = computed(() => !isValidUrl.value || isLoading.value);
 
@@ -77,14 +76,20 @@ async function submitForm() {
         @submit.prevent="submitForm()"
       >
         <FloatLabel variant="in">
-          <InputText
-            v-model.trim="newProjectName"
-            :invalid="!isValidUrl"
-            id="projectLabel"
-            type="text"
-            autofocus
-            fluid
-          />
+          <IconField>
+            <InputText
+              v-model.trim="newProjectName"
+              :invalid="!isValidUrl"
+              id="projectLabel"
+              type="text"
+              autofocus
+              fluid
+            />
+            <InputIcon
+              v-if="!isValidUrl"
+              class="oi oi-exclamation-circle error-icon"
+            />
+          </IconField>
           <label for="projectLabel">Neuer Projektname</label>
         </FloatLabel>
         <p>Die Seite wird unter folgender URL erreichbar sein:</p>
@@ -110,3 +115,9 @@ async function submitForm() {
     </template>
   </Dialog>
 </template>
+
+<style scoped>
+.error-icon {
+  --p-iconfield-icon-color: var(--p-floatlabel-invalid-color);
+}
+</style>
