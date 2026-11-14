@@ -1,10 +1,18 @@
+import { extractTokenData } from '../utils/token';
+
 export default eventHandler(async (event) => {
   const route = getRequestURL(event).pathname;
 
-  const unprotectedRoutes = ['public', 'auth', '_auth', '_nuxt_icon'];
-  const unprotectedRoutesExpanded = unprotectedRoutes.map((item) => `/api/${item}/`);
+  const isApiRoute = route.startsWith('/api/');
+  const isUnprotectedRoute = ['public', 'auth', '_auth', '_nuxt_icon'].some((item) =>
+    route.startsWith(`/api/${item}/`),
+  );
 
-  if (route.startsWith('/api/') && unprotectedRoutesExpanded.every((item) => !route.startsWith(item))) {
-    await requireUserSession(event);
-  }
+  if (!isApiRoute || isUnprotectedRoute) return;
+
+  const isTokenEnabledRoute = ['upload'].some((item) => route.endsWith(`/${item}`));
+  const tokenData = await extractTokenData(event);
+  if (isTokenEnabledRoute && tokenData) return;
+
+  await requireUserSession(event);
 });

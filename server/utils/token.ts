@@ -1,3 +1,6 @@
+import { authHeaderName, authHeaderScheme } from '#shared/variables/auth';
+import type { H3Event } from 'h3';
+import { getTokenData } from '../db/queries';
 import { z } from 'zod';
 
 export async function generateApiKey() {
@@ -18,4 +21,14 @@ export function disassembleToken(token: string) {
   const apiKey = z.string().nonempty().parse(apiKeyParts);
 
   return { tokenId, apiKey };
+}
+
+export async function extractTokenData(event: H3Event) {
+  const authHeader = getRequestHeader(event, authHeaderName);
+  const [scheme, token] = authHeader?.split(' ') ?? [];
+  if (scheme !== authHeaderScheme || !token) return;
+  const { tokenId, apiKey } = disassembleToken(token);
+  const apiKeyHash = await hashStringToBase64(apiKey);
+  const tokenData = await getTokenData(tokenId, apiKeyHash);
+  return tokenData;
 }
