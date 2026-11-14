@@ -1,5 +1,5 @@
+import { getProjectSize, getUsedAccountStorageQuota } from '#server/db/queries';
 import { errors } from '#server/variables/errors';
-import { getUsedAccountStorageQuota } from '#server/db/queries';
 import { maxStoragePerUser } from '#shared/variables/file';
 import { projectNameSchemaObject } from '#shared/schema/project';
 import { saveFile } from '#server/utils/files';
@@ -17,16 +17,20 @@ export default defineEventHandler(async (event) => {
   if (!files) throw errors.badRequest;
 
   // enforce storage quota limits
-  const accountSize = await getUsedAccountStorageQuota(userId);
+  const [accountSize, projectSize] = await Promise.all([
+    getUsedAccountStorageQuota(userId),
+    getProjectSize(projectName, userId),
+  ]);
+  const currentProjectSize = projectSize?.size ?? 0; // size is 0 bytes if project doesn't exist yet
   const totalFileSize = files.reduce((acc, cur) => acc + cur.data.byteLength, 0);
-  const newAccountSize = accountSize + totalFileSize;
+  const newAccountSize = accountSize - currentProjectSize + totalFileSize;
   if (newAccountSize > maxStoragePerUser) throw errors.tooLarge;
 
   const updatedProjectdata = await updateProjectSize(projectName, userId, totalFileSize);
   if (!updatedProjectdata) throw errors.notFound;
 
   const projectDirName = `${userId}/${projectName}`;
-  await deleteDirectory(projectDirName);
+  await deleteDirectory(projectDirName); // delete dir to make sure no old files remain
 
   const filesSaved = files.map(async ({ filename, data }) => {
     if (!filename) throw errors.badRequest;
