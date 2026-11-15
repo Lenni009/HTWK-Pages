@@ -1,17 +1,16 @@
 <script setup lang="ts">
 import { FilterMatchMode } from '@openvue/core/api';
+import { buildProjectUrl } from '#shared/utils/url';
 import { formatFileSize } from '~/utils/filesize';
 import { getProjects } from '@/utils/api';
 import { unixTimestampSecondsToDate } from '#shared/utils/time';
 
 const { data: projects, refresh } = await getProjects();
 
-const config = useRuntimeConfig();
-
 const { user } = useUserSession();
 const userId = computed(() => user.value?.userId ?? '');
 
-const getProjectUrl = (projectName: string) => `https://${config.public.landingPageUrl}/${userId.value}/${projectName}`;
+const getProjectUrl = (projectName: string) => buildProjectUrl(userId.value, projectName);
 
 const filters = ref({
   projectName: { value: null, matchMode: FilterMatchMode.CONTAINS },

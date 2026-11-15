@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { buildProjectUrl, validateUrl } from '#shared/utils/url';
 import { renameProject } from '~/utils/api';
-import { validateUrl } from '#shared/schema/url';
 
 const props = defineProps<{
   projectName: string;
@@ -15,16 +15,14 @@ const toggleModal = useToggle(isModalOpen);
 
 const isLoading = ref(false);
 
-const config = useRuntimeConfig();
-
 const newProjectName = refManualReset(props.projectName);
 const resetInput = () => newProjectName.reset();
 const sanitisedInput = computed(() => newProjectName.value.trim().toLowerCase().replaceAll(' ', '_'));
 
 const { user } = useUserSession();
-const userId = computed(() => user.value?.userId);
+const userId = computed(() => user.value?.userId ?? '');
 
-const projectUrl = computed(() => `https://${config.public.landingPageUrl}/${userId.value}/${sanitisedInput.value}`);
+const projectUrl = computed(() => buildProjectUrl(userId.value, sanitisedInput.value));
 const isValidUrl = computed(() => validateUrl(projectUrl.value, sanitisedInput.value));
 
 const isRenameButtonDisabled = computed(() => !isValidUrl.value || isLoading.value);

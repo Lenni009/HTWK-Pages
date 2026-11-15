@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { buildProjectUrl, validateUrl } from '#shared/utils/url';
 import { createProject } from '~/utils/api';
-import { validateUrl } from '#shared/schema/url';
 
 defineProps<{
   size?: 'small' | 'large';
@@ -15,18 +15,15 @@ const toggleModal = useToggle(isModalOpen);
 
 const isLoading = ref(false);
 
-const config = useRuntimeConfig();
 const projectName = refManualReset('');
 const sanitisedProjectName = computed(() => projectName.value.trim().toLowerCase().replaceAll(' ', '_'));
 
 const resetProjectNameInput = () => projectName.reset();
 
 const { user } = useUserSession();
-const userId = computed(() => user.value?.userId);
+const userId = computed(() => user.value?.userId ?? '');
 
-const projectUrl = computed(
-  () => `https://${config.public.landingPageUrl}/${userId.value}/${sanitisedProjectName.value}`,
-);
+const projectUrl = computed(() => buildProjectUrl(userId.value, sanitisedProjectName.value));
 const isValidUrl = computed(() => validateUrl(projectUrl.value, sanitisedProjectName.value));
 
 // disabled if url is invalid AND we are not in dev
@@ -38,12 +35,12 @@ const loadingIcon = computed(() => (isLoading.value ? 'oi oi-spin oi-spinner' : 
 async function submitForm() {
   try {
     isLoading.value = true;
-    await createProject(projectName.value);
+    await createProject(sanitisedProjectName.value);
     emit('create');
     toast.add({
       life: 3000,
       severity: 'success',
-      summary: `${projectName.value} erfolgreich erstellt`,
+      summary: `${sanitisedProjectName.value} erfolgreich erstellt`,
     });
     toggleModal();
   } catch {
@@ -51,7 +48,7 @@ async function submitForm() {
       life: 3000,
       severity: 'error',
       summary: 'Projekt konnte nicht erstellt werden',
-      detail: `Der Name ${projectName.value} existiert möglicherweise bereits`,
+      detail: `Der Name ${sanitisedProjectName.value} existiert möglicherweise bereits`,
     });
   }
   isLoading.value = false;

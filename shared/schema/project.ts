@@ -1,4 +1,5 @@
+import { maxProjectNameLength, projectNameRegex } from '../variables/constraints';
 import { z } from 'zod';
 
-const projectNameSchema = z.string().nonempty();
+export const projectNameSchema = z.string().nonempty().max(maxProjectNameLength).regex(projectNameRegex);
 export const projectNameSchemaObject = z.object({ project: projectNameSchema });
