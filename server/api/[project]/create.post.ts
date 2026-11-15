@@ -1,3 +1,4 @@
+import { buildProjectUrl, validateUrl } from '#shared/utils/url';
 import { createProject } from '#server/db/inserts';
 import { errors } from '#server/variables/errors';
 import { projectNameSchemaObject } from '#shared/schema/project';
@@ -7,6 +8,10 @@ export default defineEventHandler(async (event) => {
   const { userId } = validateUserId(event.context);
 
   const { project: projectName } = await getValidatedRouterParams(event, projectNameSchemaObject.parse);
+
+  const projectUrl = buildProjectUrl(userId, projectName);
+  const isValidUrl = validateUrl(projectUrl, projectName);
+  if (!isValidUrl) throw errors.badRequest;
 
   try {
     const project = await createProject(projectName, userId);

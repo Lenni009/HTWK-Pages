@@ -1,3 +1,4 @@
+import { buildProjectUrl, validateUrl } from '#shared/utils/url';
 import { errors } from '#server/variables/errors';
 import { moveDirectory } from '#server/utils/files';
 import { projectNameSchemaObject } from '#shared/schema/project';
@@ -12,15 +13,22 @@ export default defineEventHandler(async (event) => {
     readValidatedBody(event, projectNameSchemaObject.parse),
   ]);
 
-  // TODO: proper input validation
+  const newProjectUrl = buildProjectUrl(userId, newName);
+  const isNewUrlValid = validateUrl(newProjectUrl, newName);
+
+  if (!isNewUrlValid) throw errors.badRequest;
 
   const oldProjectDirName = `${userId}/${oldName}`;
   const newProjectDirName = `${userId}/${newName}`;
 
-  // TODO: unhandled: newName already exists
-  const updatedProjectData = await renameProject(oldName, newName, userId);
-  if (!updatedProjectData?.projectName) throw errors.notFound;
-  if (!updatedProjectData.size) return; // no files uploaded yet (or at least nothing important I guess), so we don't need to move anything
+  try {
+    const updatedProjectData = await renameProject(oldName, newName, userId);
+    if (!updatedProjectData?.projectName) throw errors.notFound;
+    if (!updatedProjectData.size) return; // no files uploaded yet (or at least nothing important I guess), so we don't need to move anything
+  } catch (error) {
+    if (error === errors.notFound) throw errors.notFound;
+    throw errors.conflict;
+  }
 
   try {
     await moveDirectory(oldProjectDirName, newProjectDirName);
