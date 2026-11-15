@@ -15,6 +15,14 @@ export async function getProjects(userId: string) {
   return result;
 }
 
+export async function getProjectSize(projectName: string, userId: string) {
+  const result = await db
+    .select({ size: projects.size })
+    .from(projects)
+    .where(and(eq(projects.projectName, projectName), eq(projects.userId, userId)));
+  return result.at(0);
+}
+
 export async function getProjectTokens(projectName: string, userId: string) {
   const result = await db
     .select({
@@ -46,7 +54,7 @@ export async function getTokenData(tokenId: number, tokenHash: string) {
         eq(apiTokens.tokenId, tokenId),
         eq(apiTokens.tokenHash, tokenHash),
         eq(apiTokens.isRevoked, false), // token must not be revoked
-        gt(apiTokens.expiresAt, getCurrentUnixTimestampInSeconds()), // token must not have expired
+        or(isNull(apiTokens.expiresAt), gt(apiTokens.expiresAt, getCurrentUnixTimestampInSeconds())), // token must not have expired
       ),
     );
   return result.at(0);

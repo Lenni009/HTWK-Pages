@@ -1,7 +1,8 @@
-export default defineEventHandler(async (event) => {
-  const session = await getUserSession(event);
+import { extractTokenData } from '../utils/token';
 
-  const userId = session?.user?.userId;
+export default defineEventHandler(async (event) => {
+  const [session, tokenData] = await Promise.all([getUserSession(event), extractTokenData(event)]);
+  const userId = session?.user?.userId ?? tokenData?.userId;
 
   if (userId) {
     event.context.userId = userId;
