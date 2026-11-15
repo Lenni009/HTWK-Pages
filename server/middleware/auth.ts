@@ -1,4 +1,5 @@
 import { extractTokenData } from '../utils/token';
+import { updateTokenLastUsed } from '../db/updates';
 
 export default eventHandler(async (event) => {
   const route = getRequestURL(event).pathname;
@@ -12,7 +13,12 @@ export default eventHandler(async (event) => {
 
   const isTokenEnabledRoute = ['upload'].some((item) => route.endsWith(`/${item}`));
   const tokenData = await extractTokenData(event);
-  if (isTokenEnabledRoute && tokenData) return;
+
+  if (tokenData) {
+    await updateTokenLastUsed(tokenData.tokenId, tokenData.userId);
+
+    if (isTokenEnabledRoute) return;
+  }
 
   await requireUserSession(event);
 });

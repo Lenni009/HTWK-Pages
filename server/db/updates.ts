@@ -29,3 +29,12 @@ export async function revokeToken(tokenId: number, projectName: string, userId: 
     .returning({ tokenName: apiTokens.tokenName, expiresAt: apiTokens.expiresAt });
   return removedTokenData.at(0);
 }
+
+export async function updateTokenLastUsed(tokenId: number, userId: string) {
+  const removedTokenData = await db
+    .update(apiTokens)
+    .set({ lastUsed: getCurrentUnixTimestampInSeconds() })
+    .where(and(eq(apiTokens.tokenId, tokenId), eq(apiTokens.userId, userId)))
+    .returning({ lastUsed: apiTokens.lastUsed });
+  return removedTokenData.at(0);
+}
