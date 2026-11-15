@@ -54,7 +54,7 @@ export async function getTokenData(tokenId: number, tokenHash: string) {
         eq(apiTokens.tokenId, tokenId),
         eq(apiTokens.tokenHash, tokenHash),
         eq(apiTokens.isRevoked, false), // token must not be revoked
-        gt(apiTokens.expiresAt, getCurrentUnixTimestampInSeconds()), // token must not have expired
+        or(isNull(apiTokens.expiresAt), gt(apiTokens.expiresAt, getCurrentUnixTimestampInSeconds())), // token must not have expired
       ),
     );
   return result.at(0);
