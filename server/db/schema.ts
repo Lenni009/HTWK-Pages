@@ -1,9 +1,11 @@
 import { foreignKey, integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { defaultMaxStoragePerUser } from '../../shared/variables/file'; // can't use the #shared import alias here because then the sql migrations cannot be generated
 import { sql } from 'drizzle-orm';
 
 // unique user id (`preferred_username` value from JWT, equals their user abbreviation)
 export const users = sqliteTable('users', {
   userId: text().primaryKey(),
+  uploadLimit: integer().notNull().default(defaultMaxStoragePerUser),
 });
 
 // projects, their owner and their size in bytes

@@ -1,6 +1,7 @@
 import { and, desc, eq, gt, isNull, or, sum } from 'drizzle-orm';
-import { apiTokens, projects } from './schema';
+import { apiTokens, projects, users } from './schema';
 import { db } from './db';
+import { defaultMaxStoragePerUser } from '#shared/variables/file';
 
 export async function getUsedAccountStorageQuota(userId: string) {
   const result = await db
@@ -21,6 +22,11 @@ export async function getProjectSize(projectName: string, userId: string) {
     .from(projects)
     .where(and(eq(projects.projectName, projectName), eq(projects.userId, userId)));
   return result.at(0);
+}
+
+export async function getUserUploadLimit(userId: string) {
+  const result = await db.select({ uploadLimit: users.uploadLimit }).from(users).where(eq(users.userId, userId));
+  return result.at(0)?.uploadLimit ?? defaultMaxStoragePerUser;
 }
 
 export async function getProjectTokens(projectName: string, userId: string) {
