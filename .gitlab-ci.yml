@@ -37,8 +37,6 @@ oxlint:
 
 sonarqube:
   stage: lint
-  tags:
-    - fdit
   image:
     name: sonarsource/sonar-scanner-cli:11
     entrypoint:
