@@ -1,7 +1,6 @@
-import { getProjectSize, getUsedAccountStorageQuota } from '#server/db/queries';
+import { getProjectSize, getUsedAccountStorageQuota, getUserUploadLimit } from '#server/db/queries';
 import { errors } from '#server/variables/errors';
 import { maxFileAmount } from '#server/variables/file';
-import { maxStoragePerUser } from '#shared/variables/file';
 import { projectNameSchemaObject } from '#shared/schema/project';
 import { saveFile } from '#server/utils/files';
 import { updateProjectSize } from '#server/db/updates';
@@ -19,14 +18,15 @@ export default defineEventHandler(async (event) => {
   if (files.length > maxFileAmount) throw errors.tooLarge;
 
   // enforce storage quota limits
-  const [accountSize, projectSize] = await Promise.all([
+  const [accountSize, projectSize, userUploadLimit] = await Promise.all([
     getUsedAccountStorageQuota(userId),
     getProjectSize(projectName, userId),
+    getUserUploadLimit(userId),
   ]);
   const currentProjectSize = projectSize?.size ?? 0; // size is 0 bytes if project doesn't exist yet
   const totalFileSize = files.reduce((acc, cur) => acc + cur.data.byteLength, 0);
   const newAccountSize = accountSize - currentProjectSize + totalFileSize;
-  if (newAccountSize > maxStoragePerUser) throw errors.tooLarge;
+  if (newAccountSize > userUploadLimit) throw errors.tooLarge;
 
   const updatedProjectdata = await updateProjectSize(projectName, userId, totalFileSize);
   if (!updatedProjectdata) throw errors.notFound;
