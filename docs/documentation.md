@@ -1,6 +1,5 @@
 # Dokumentation
 
-
 ## Quickstart
 
 1. Gehe zum [Dashboard](https://dashboard.pages.fsr.imn.htwk-leipzig.de)

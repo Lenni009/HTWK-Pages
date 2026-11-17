@@ -7,8 +7,8 @@ export default defineNuxtConfig({
   typescript: {
     typeCheck: process.env.NODE_ENV === 'production',
     appTsConfig: {
-      include: ["../.vitepress/**/*"]
-    }
+      include: ['../.vitepress/**/*'],
+    },
   },
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
