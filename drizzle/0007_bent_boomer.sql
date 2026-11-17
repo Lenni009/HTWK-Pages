@@ -1,0 +1,1 @@
+ALTER TABLE `users` ADD `upload_limit` integer DEFAULT 1000000000 NOT NULL;
