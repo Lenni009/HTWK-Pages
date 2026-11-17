@@ -1,0 +1,21 @@
+html {
+  scrollbar-gutter: stable;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+p:has(img[src$='#fsr-logo']) {
+  max-width: 600px;
+  display: block;
+  margin-inline: auto;
+  margin-block-start: 5rem;
+  filter: var(--logo-filter, none);
+}
+
+.dark {
+  --logo-filter: invert(1);
+}
