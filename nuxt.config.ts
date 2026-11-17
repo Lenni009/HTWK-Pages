@@ -6,6 +6,9 @@ export default defineNuxtConfig({
   css: ['@/styles/styles.css', '@openvue/openicons/openicons.css'],
   typescript: {
     typeCheck: process.env.NODE_ENV === 'production',
+    appTsConfig: {
+      include: ["../.vitepress/**/*"]
+    }
   },
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },

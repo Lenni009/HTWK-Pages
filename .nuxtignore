@@ -4,3 +4,4 @@ utils
 volumes
 .sonarlint
 .vscode
+.vitepress
