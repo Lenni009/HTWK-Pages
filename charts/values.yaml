@@ -6,6 +6,7 @@ hosts:
 replicaCount:
   dashboard: 1
   docs: 2
+  drizzle: 1
 
 drizzle:
   name: &drizzle_name drizzle
