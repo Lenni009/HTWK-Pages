@@ -44,10 +44,6 @@ spec:
             - name: {{ include "pages.name" . }}-storage
               mountPath: /db
             {{- end }}
-          livenessProbe:
-            {{- toYaml .Values.livenessProbe | nindent 12 }}
-          readinessProbe:
-            {{- toYaml .Values.readinessProbe | nindent 12 }}
       volumes:
         - name: {{ include "pages.name" . }}-drizzle-storage
           persistentVolumeClaim:
