@@ -22,6 +22,8 @@ const dbActions = Promise.allSettled(
 
     // if the size doesn't match, update the db
     await updateProjectSize(projectName, userId, dirSize);
+    // oxlint-disable-next-line no-console
+    console.log(`Size of project "${path}" updated: Before: ${dbSize}; After: ${dirSize}`)
   }),
 );
 
@@ -34,6 +36,8 @@ const diskActions = Promise.allSettled(
     if (!projectPathsInDb.has(path)) {
       const dirPath = buildFullPath(path);
       await rm(dirPath, { recursive: true, force: true }); // delete projects that are on disk but not in db
+      // oxlint-disable-next-line no-console
+      console.log(`Project files removed: ${path}`);
     }
   }),
 );
