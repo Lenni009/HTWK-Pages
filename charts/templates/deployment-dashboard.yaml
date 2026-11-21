@@ -54,7 +54,7 @@ spec:
 
           imagePullPolicy: {{ .Values.dashboard.image.pullPolicy }}
           ports:
-            - name: {{ .Values.dashboard.name }}
+            - name: http
               containerPort: {{ .Values.dashboard.targetPort }}
               protocol: TCP
           volumeMounts:
