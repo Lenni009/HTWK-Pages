@@ -39,13 +39,13 @@ spec:
               containerPort: {{ .Values.docs.targetPort }}
               protocol: TCP
           volumeMounts:
-            {{- if .Values.docs.persistence.enabled }}
+            {{- if .Values.persistence.enabled }}
             - name: {{ include "pages.name" . }}-storage
               mountPath: /app/uploads
               readOnly: true
             {{- end }}
       volumes:
-        {{- if .Values.docs.persistence.enabled }}
+        {{- if .Values.persistence.enabled }}
         - name: {{ include "pages.name" . }}-storage
           persistentVolumeClaim:
             claimName: {{ include "pages.name" . }}-storage
