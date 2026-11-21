@@ -1,0 +1,16 @@
+{{- if .Values.dashboard.persistence.enabled }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "pages.name" . }}-dashboard-storage
+  namespace: {{ .Release.Namespace }}
+spec:
+  {{- with .Values.dashboard.persistence.accessModes }}
+  accessModes:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ .Values.dashboard.persistence.size }}
+  storageClassName: {{ .Values.dashboard.persistence.storageClassName }}
+{{- end }}

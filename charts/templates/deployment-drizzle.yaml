@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "pages.name" . }}-drizzle
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "pages.labels" . | nindent 4 }}
+    component: drizzle
+  {{- with .Values.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "pages.selectorLabels" . | nindent 6 }}
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      {{- with .Values.annotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      labels:
+        {{- include "pages.labels" . | nindent 8 }}
+        component: drizzle
+    spec:
+      containers:
+        - name: {{ .Chart.Name }}-drizzle
+          image: "{{ .Values.drizzle.image.repository }}:{{ .Values.drizzle.image.tag }}"
+          imagePullPolicy: {{ .Values.drizzle.image.pullPolicy }}
+          ports:
+            - name: {{ .Values.drizzle.name }}
+              containerPort: {{ .Values.drizzle.targetPort }}
+              protocol: TCP
+          volumeMounts:
+            {{- if .Values.drizzle.persistence.enabled }}
+            - name: {{ include "pages.name" . }}-drizzle-storage
+              mountPath: /app
+            {{- end }}
+            {{- if .Values.dashboard.persistence.enabled }}
+            - name: {{ include "pages.name" . }}-storage
+              mountPath: /db
+            {{- end }}
+      volumes:
+        - name: {{ include "pages.name" . }}-drizzle-storage
+          persistentVolumeClaim:
+            claimName: {{ include "pages.name" . }}-drizzle-storage
+        - name: {{ include "pages.name" . }}-storage
+          persistentVolumeClaim:
+            claimName: {{ include "pages.name" . }}-storage

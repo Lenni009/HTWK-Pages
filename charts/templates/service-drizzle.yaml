@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.drizzle.name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "pages.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.drizzle.type }}
+  ports:
+    - port: {{ .Values.drizzle.port }}
+      targetPort: {{ .Values.drizzle.targetPort }}
+      protocol: TCP
+      name: drizzle
+  selector:
+    {{- include "pages.selectorLabels" . | nindent 4 }}
+    component: drizzle

@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "pages.name" . }}-docs
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "pages.labels" . | nindent 4 }}
+    component: docs
+  {{- with .Values.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "pages.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      {{- with .Values.annotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      labels:
+        {{- include "pages.labels" . | nindent 8 }}
+        component: docs
+    spec:
+      securityContext:
+        fsGroup: 1000
+        runAsUser: 1000
+        runAsGroup: 1000
+      containers:
+        - name: {{ .Chart.Name }}-docs
+          image: "{{ .Values.docs.image.repository }}:{{ .Values.docs.image.tag | default .Chart.AppVersion }}"
+
+          imagePullPolicy: {{ .Values.docs.image.pullPolicy }}
+          ports:
+            - name: {{ .Values.docs.name }}
+              containerPort: {{ .Values.docs.targetPort }}
+              protocol: TCP
+          volumeMounts:
+            {{- if .Values.docs.persistence.enabled }}
+            - name: {{ include "pages.name" . }}-storage
+              mountPath: /app/uploads
+              readOnly: true
+            {{- end }}
+      volumes:
+        {{- if .Values.docs.persistence.enabled }}
+        - name: {{ include "pages.name" . }}-storage
+          persistentVolumeClaim:
+            claimName: {{ include "pages.name" . }}-storage
+        {{- end }}
