@@ -3,8 +3,26 @@ stages:
   - lint
   - test
   - build
+  - publish
   - package
   - deploy
+
+variables:
+  COMMIT_TAG: latest
+  COMPONENT_DASHBOARD: dashboard
+  COMPONENT_DOCS: docs
+  IMAGE_REPOSITORY_DASHBAOARD: '$CI_REGISTRY_IMAGE/$COMPONENT_DASHBOARD'
+  IMAGE_REPOSITORY_DOCS: '$CI_REGISTRY_IMAGE/$COMPONENT_DOCS'
+  IMAGE_TAG_DASHBAOARD: '$IMAGE_REPOSITORY_DASHBAOARD:$COMMIT_TAG'
+  IMAGE_TAG_DOCS: '$IMAGE_REPOSITORY_DOCS:$COMMIT_TAG'
+
+default:
+  retry:
+    max: 2
+    when:
+      - runner_system_failure
+      - stuck_or_timeout_failure
+      - unknown_failure
 
 generate-types:
   stage: generate-types
@@ -79,27 +97,73 @@ sonarqube:
 #     reports:
 #       junit: gitlab-vitest-report.xml
 
-test-app-build:
-  image: node:lts-alpine
-  stage: test
+.build-image:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  variables:
+    BUILD_TARGET: 'prod'
+    BUILD_PATH: './'
+    DOCKERFILE: './Dockerfile.$COMPONENT'
   script:
-    - npm ci
-    - npm run build
+    - |
+      docker build --pull \
+      --build-arg "PROJECT_DRIZZLE_URL_PROD=$PROJECT_DRIZZLE_URL_PROD" \
+      -t $IMAGE_TAG \
+      -f $DOCKERFILE \
+      --target $BUILD_TARGET \
+      $BUILD_PATH
+    - docker save $IMAGE_TAG > $COMPONENT.tar
+  artifacts:
+    paths:
+      - $COMPONENT.tar
+    expire_in: 1 day
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   needs: []
 
-test-docs-build:
-  image: node:lts-alpine
-  stage: test
-  script:
-    - npm ci
-    - npm run docs:build
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-  needs: []
+build-dashboard-image:
+  extends: .build-image
+  variables:
+    IMAGE_TAG: $IMAGE_TAG_DASHBAOARD
+    COMPONENT: $COMPONENT_DASHBOARD
 
-# include:
-#   - local: 'charts/ci-build-deploy.yml'
+build-docs-image:
+  extends: .build-image
+  variables:
+    IMAGE_TAG: $IMAGE_TAG_DOCS
+    COMPONENT: $COMPONENT_DOCS
+
+.publish-image:
+  stage: publish
+  image: docker:latest
+  services:
+    - docker:dind
+  tags:
+    - image
+  before_script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+  script:
+    - docker load < $COMPONENT.tar
+    - docker push "$IMAGE_TAG"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  retry: 2
+
+publish-dashboard:
+  extends: .publish-image
+  variables:
+    COMPONENT: $COMPONENT_DASHBOARD
+    IMAGE_TAG: $IMAGE_TAG_DASHBAOARD
+
+publish-docs:
+  extends: .publish-image
+  variables:
+    COMPONENT: $COMPONENT_DOCS
+    IMAGE_TAG: $IMAGE_TAG_DOCS
+
+
+include:
+  - local: 'charts/ci-build-deploy.yml'

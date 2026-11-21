@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "pages.name" . }}-dashboard
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "pages.labels" . | nindent 4 }}
+    component: dashboard
+  {{- with .Values.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  replicas: {{ .Values.replicaCount.dashboard }}
+  selector:
+    matchLabels:
+      {{- include "pages.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      {{- with .Values.annotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      labels:
+        {{- include "pages.labels" . | nindent 8 }}
+        component: dashboard
+    spec:
+      securityContext:
+        fsGroup: 1000
+        runAsUser: 1000
+        runAsGroup: 1000
+      containers:
+        - name: {{ .Chart.Name }}-dashboard
+          image: "{{ .Values.dashboard.image.repository }}:{{ .Values.dashboard.image.tag | default .Chart.AppVersion }}"
+          env:
+            - name: DB_MIGRATIONS_FOLDER
+              value: {{ .Values.dashboard.env.dbMigrationsFolder }}
+            - name: DB_FILE_NAME
+              value: {{ .Values.dashboard.env.dbFileName }}
+            - name: NUXT_OAUTH_KEYCLOAK_CLIENT_ID
+              value: {{ .Values.dashboard.env.authClientId }}
+            - name: NUXT_OAUTH_KEYCLOAK_REALM
+              value: {{ .Values.dashboard.env.authRealm }}
+            - name: NUXT_OAUTH_KEYCLOAK_REDIRECT_URL
+              value: {{ .Values.dashboard.env.authRedirectUrl }}
+            - name: NUXT_OAUTH_KEYCLOAK_SERVER_URL
+              value: {{ .Values.dashboard.env.authServerUrl }}
+            - name: NUXT_OAUTH_KEYCLOAK_CLIENT_SECRET
+              value: {{ .Values.dashboard.env.oidcClientSecret }}
+            - name: NUXT_SESSION_PASSWORD
+              value: {{ .Values.dashboard.env.nuxtSessionPassword }}
+
+          imagePullPolicy: {{ .Values.dashboard.image.pullPolicy }}
+          ports:
+            - name: {{ .Values.dashboard.name }}
+              containerPort: {{ .Values.dashboard.targetPort }}
+              protocol: TCP
+          volumeMounts:
+            {{- if .Values.dashboard.persistence.enabled }}
+            - name: {{ include "pages.name" . }}-dashboard-storage
+              mountPath: /db
+            {{- end }}
+            {{- if .Values.persistence.enabled }}
+            - name: {{ include "pages.name" . }}-storage
+              mountPath: /uploads
+            {{- end }}
+      volumes:
+        {{- if .Values.dashboard.persistence.enabled }}
+        - name: {{ include "pages.name" . }}-dashboard-storage
+          persistentVolumeClaim:
+            claimName: {{ include "pages.name" . }}-dashboard-storage
+        {{- end }}
+        {{- if .Values.persistence.enabled }}
+        - name: {{ include "pages.name" . }}-storage
+          persistentVolumeClaim:
+            claimName: {{ include "pages.name" . }}-storage
+        {{- end }}
