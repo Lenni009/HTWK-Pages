@@ -36,6 +36,7 @@ dashboard:
     pullPolicy: Always
     tag: 'latest'
   env:
+    nuxtPublicLandingPageUrl: 'PLACEHOLDER'
     dbMigrationsFolder: '/drizzle'
     dbFileName: 'file:/db/pages.db'
     authClientId: 'pages'

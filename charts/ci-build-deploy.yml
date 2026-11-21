@@ -17,6 +17,7 @@ package-helm-chart:
     - yq e -i '(.docs.image.repository) = $IMAGE_REPOSITORY_DOCS' $VALUES_FILE
     - yq e -i '(.dashboard.env.oidcClientSecret) = env(NUXT_OAUTH_KEYCLOAK_CLIENT_SECRET)' $VALUES_FILE
     - yq e -i '(.dashboard.env.nuxtSessionPassword) = env(NUXT_SESSION_PASSWORD)' $VALUES_FILE
+    - yq e -i '(.dashboard.env.nuxtPublicLandingPageUrl) = env(PROJECT_DOCS_URL_PROD)' $VALUES_FILE
     - yq e -i 'explode(.)' "$VALUES_FILE"
     - helm dependency update $CHARTS_DIR
     - helm package $CHARTS_DIR --destination ./

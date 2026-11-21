@@ -1,3 +1,4 @@
+import { dashboardUrl } from './env';
 import { defineConfig } from 'vitepress';
 
 // https://vitepress.dev/reference/site-config
@@ -33,21 +34,6 @@ export default defineConfig({
       { text: 'Dokumentation', link: '/documentation', activeMatch: '/documentation' },
     ],
 
-    // nav: [
-    //   { text: 'Home', link: '/' },
-    //   { text: 'Examples', link: '/markdown-examples' },
-    // ],
-
-    // sidebar: [
-    //   {
-    //     text: 'Examples',
-    //     items: [
-    //       { text: 'Markdown Examples', link: '/markdown-examples' },
-    //       { text: 'Runtime API Examples', link: '/api-examples' },
-    //     ],
-    //   },
-    // ],
-
     footer: {
       message: '<a href="/imprint">Impressum</a> | <a href="/privacy">Datenschutz</a>',
     },
@@ -56,5 +42,11 @@ export default defineConfig({
       { icon: 'gitlab', link: 'https://gitlab.dit.htwk-leipzig.de/htwk-software/pages' },
       { icon: 'discord', link: 'https://discord.gg/em8phdkMsz' },
     ],
+  },
+
+  transformPageData(pageData) {
+    if (pageData.frontmatter.layout === 'home') {
+      pageData.frontmatter.hero.actions[0].link = dashboardUrl;
+    }
   },
 });

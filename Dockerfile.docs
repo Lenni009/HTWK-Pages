@@ -4,6 +4,10 @@ FROM docker.io/library/node:lts-alpine AS build
 # Set working directory
 WORKDIR /app
 
+# Accept build argument for db admin panel url and set it
+ARG VITE_DASHBOARD_URL
+ENV VITE_DASHBOARD_URL=${VITE_DASHBOARD_URL}
+
 # Copy package.json and package-lock.json
 COPY package*.json ./
 RUN npm ci

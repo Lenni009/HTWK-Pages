@@ -8,7 +8,7 @@ hero:
   actions:
     - theme: brand
       text: Dashboard
-      link: https://dashboard.pages.fsr.imn.htwk-leipzig.de
+      link: PLACEHOLDER # dynamically replaced at build time
     - theme: alt
       text: Dokumentation
       link: '/documentation'

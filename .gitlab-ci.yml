@@ -110,6 +110,7 @@ sonarqube:
     - |
       docker build --pull \
       --build-arg "PROJECT_DRIZZLE_URL_PROD=$PROJECT_DRIZZLE_URL_PROD" \
+      --build-arg "VITE_DASHBOARD_URL=$PROJECT_DASHBOARD_URL_PROD" \
       -t $IMAGE_TAG \
       -f $DOCKERFILE \
       --target $BUILD_TARGET \
@@ -163,7 +164,6 @@ publish-docs:
   variables:
     COMPONENT: $COMPONENT_DOCS
     IMAGE_TAG: $IMAGE_TAG_DOCS
-
 
 include:
   - local: 'charts/ci-build-deploy.yml'

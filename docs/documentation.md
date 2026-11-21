@@ -1,8 +1,12 @@
+<script setup lang="ts">
+import { data } from "../.vitepress/env.data";
+</script>
+
 # Dokumentation
 
 ## Quickstart
 
-1. Gehe zum [Dashboard](https://dashboard.pages.fsr.imn.htwk-leipzig.de)
+1. Gehe zum <a :href="data" target="_blank" rel="noreferrer">Dashboard</a> <!-- doing it this way because markdown link syntax doesn't work with interpolation -->
 2. Logge dich mit deinem HTWK Login an
 3. Erstelle ein neues Projekt
 4. Lade deine Dateien hoch
