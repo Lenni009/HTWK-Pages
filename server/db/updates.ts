@@ -1,7 +1,7 @@
 import { and, eq } from 'drizzle-orm';
 import { apiTokens, projects } from './schema';
 import { db } from './db';
-import { getCurrentUnixTimestampInSeconds } from '#shared/utils/time';
+import { getCurrentUnixTimestampInSeconds } from '../../shared/utils/time'; // not using an alias here so the cleanup script doesn't throw errors
 
 export async function updateProjectSize(projectName: string, userId: string, newSize: number) {
   const projectData = await db
