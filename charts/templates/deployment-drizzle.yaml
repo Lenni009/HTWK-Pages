@@ -32,7 +32,7 @@ spec:
           image: "{{ .Values.drizzle.image.repository }}:{{ .Values.drizzle.image.tag }}"
           imagePullPolicy: {{ .Values.drizzle.image.pullPolicy }}
           ports:
-            - name: {{ .Values.drizzle.name }}
+            - name: http
               containerPort: {{ .Values.drizzle.targetPort }}
               protocol: TCP
           volumeMounts:
