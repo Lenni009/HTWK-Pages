@@ -66,10 +66,6 @@ spec:
             - name: {{ include "pages.name" . }}-storage
               mountPath: /app/uploads
             {{- end }}
-          livenessProbe:
-            {{- toYaml .Values.livenessProbe | nindent 12 }}
-          readinessProbe:
-            {{- toYaml .Values.readinessProbe | nindent 12 }}
       volumes:
         {{- if .Values.dashboard.persistence.enabled }}
         - name: {{ include "pages.name" . }}-dashboard-storage
