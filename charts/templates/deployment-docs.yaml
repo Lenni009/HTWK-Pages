@@ -25,10 +25,6 @@ spec:
         {{- include "pages.labels" . | nindent 8 }}
         component: docs
     spec:
-      securityContext:
-        fsGroup: 1000
-        runAsUser: 1000
-        runAsGroup: 1000
       containers:
         - name: {{ .Chart.Name }}-docs
           image: "{{ .Values.docs.image.repository }}:{{ .Values.docs.image.tag | default .Chart.AppVersion }}"
@@ -44,6 +40,10 @@ spec:
               mountPath: /app/uploads
               readOnly: true
             {{- end }}
+          livenessProbe:
+            {{- toYaml .Values.livenessProbe | nindent 12 }}
+          readinessProbe:
+            {{- toYaml .Values.readinessProbe | nindent 12 }}
       volumes:
         {{- if .Values.persistence.enabled }}
         - name: {{ include "pages.name" . }}-storage
