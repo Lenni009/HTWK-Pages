@@ -41,13 +41,13 @@ spec:
               mountPath: /app
             {{- end }}
             {{- if .Values.dashboard.persistence.enabled }}
-            - name: {{ include "pages.name" . }}-storage
+            - name: {{ include "pages.name" . }}-dashboard-storage
               mountPath: /db
             {{- end }}
       volumes:
         - name: {{ include "pages.name" . }}-drizzle-storage
           persistentVolumeClaim:
             claimName: {{ include "pages.name" . }}-drizzle-storage
-        - name: {{ include "pages.name" . }}-storage
+        - name: {{ include "pages.name" . }}-dashboard-storage
           persistentVolumeClaim:
-            claimName: {{ include "pages.name" . }}-storage
+            claimName: {{ include "pages.name" . }}-dashboard-storage
