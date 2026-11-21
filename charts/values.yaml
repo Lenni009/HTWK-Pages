@@ -83,7 +83,11 @@ readinessProbe:
 
 middlewares:
   httpsIPWhitelist:
-    name: pages-whitelist
+    name: ip-whitelist
+  maxRequestSize:
+    name: max-request-size
+    maxBytes: 1073741824 # Requests exceeding 1 GiB receive HTTP 413 Payload Too Large (1024**3)
+    memoryBytes: 1048576 # Requests are buffered in memory up to 1 MiB; larger requests are buffered to disk (1024**2)
 
 ingresses:
   dashboard:
