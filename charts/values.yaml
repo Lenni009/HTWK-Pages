@@ -64,6 +64,13 @@ docs:
     pullPolicy: Always
     tag: 'latest'
 
+cleanup:
+  schedule: "@hourly"
+  image:
+    repository: 'PLACEHOLDER'
+    pullPolicy: Always
+    tag: 'latest'
+
 persistence:
   enabled: true
   accessModes:

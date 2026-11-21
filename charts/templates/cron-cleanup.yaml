@@ -1,0 +1,39 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ include "weickerdb-api.name" . }}-cleanup
+spec:
+  schedule: {{ .Values.cleanup.schedule | quote }}
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: {{ .Chart.Name }}-cleanup
+              image: "{{ .Values.cleanup.image.repository }}:{{ .Values.cleanup.image.tag | default .Chart.AppVersion }}"
+              imagePullPolicy: {{ .Values.cleanup.image.pullPolicy }}
+              env:
+                - name: DB_FILE_NAME
+                  value: {{ .Values.dashboard.env.dbFileName }}
+              volumeMounts:
+                {{- if .Values.dashboard.persistence.enabled }}
+                - name: {{ include "pages.name" . }}-dashboard-storage
+                  mountPath: /db
+                {{- end }}
+                {{- if .Values.persistence.enabled }}
+                - name: {{ include "pages.name" . }}-storage
+                  mountPath: /app/uploads
+                {{- end }}
+          volumes:
+            {{- if .Values.dashboard.persistence.enabled }}
+            - name: {{ include "pages.name" . }}-dashboard-storage
+              persistentVolumeClaim:
+                claimName: {{ include "pages.name" . }}-dashboard-storage
+            {{- end }}
+            {{- if .Values.persistence.enabled }}
+            - name: {{ include "pages.name" . }}-storage
+              persistentVolumeClaim:
+                claimName: {{ include "pages.name" . }}-storage
+            {{- end }}
+          restartPolicy: OnFailure
