@@ -9,6 +9,9 @@ export default defineNuxtConfig({
     appTsConfig: {
       include: ['../.vitepress/**/*'],
     },
+    nodeTsConfig: {
+      include: ['../cleanup/**/*'],
+    }
   },
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
