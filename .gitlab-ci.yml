@@ -11,10 +11,13 @@ variables:
   COMMIT_TAG: latest
   COMPONENT_DASHBOARD: dashboard
   COMPONENT_DOCS: docs
+  COMPONENT_CLEANUP: cleanup
   IMAGE_REPOSITORY_DASHBAOARD: '$CI_REGISTRY_IMAGE/$COMPONENT_DASHBOARD'
   IMAGE_REPOSITORY_DOCS: '$CI_REGISTRY_IMAGE/$COMPONENT_DOCS'
+  IMAGE_REPOSITORY_CLEANUP: '$CI_REGISTRY_IMAGE/$COMPONENT_CLEANUP'
   IMAGE_TAG_DASHBAOARD: '$IMAGE_REPOSITORY_DASHBAOARD:$COMMIT_TAG'
   IMAGE_TAG_DOCS: '$IMAGE_REPOSITORY_DOCS:$COMMIT_TAG'
+  IMAGE_TAG_CLEANUP: '$IMAGE_REPOSITORY_CLEANUP:$COMMIT_TAG'
 
 default:
   retry:
@@ -137,6 +140,17 @@ build-docs-image:
     IMAGE_TAG: $IMAGE_TAG_DOCS
     COMPONENT: $COMPONENT_DOCS
 
+build-cleanup-image:
+  extends: .build-image
+  variables:
+    IMAGE_TAG: $IMAGE_TAG_CLEANUP
+    COMPONENT: $COMPONENT_CLEANUP
+    DOCKERFILE: './cleanup/Dockerfile'
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        - cleanup/**/*
+
 .publish-image:
   stage: publish
   image: docker:latest
@@ -164,6 +178,16 @@ publish-docs:
   variables:
     COMPONENT: $COMPONENT_DOCS
     IMAGE_TAG: $IMAGE_TAG_DOCS
+
+publish-cleanup:
+  extends: .publish-image
+  variables:
+    COMPONENT: $COMPONENT_CLEANUP
+    IMAGE_TAG: $IMAGE_TAG_CLEANUP
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      changes:
+        - cleanup/**/*
 
 include:
   - local: 'charts/ci-build-deploy.yml'
