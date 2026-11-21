@@ -1,11 +1,11 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: {{ .Chart.Name }}-app
+  name: {{ .Chart.Name }}-docs
   namespace: {{ .Release.Namespace }}
   labels:
     {{- include "pages.labels" . | nindent 4 }}
-  {{- with .Values.ingresses.app.annotations }}
+  {{- with .Values.ingresses.docs.annotations }}
   annotations:
     {{- toYaml . | nindent 4 }}
   {{- end }}
@@ -13,9 +13,9 @@ spec:
   ingressClassName: "PLACEHOLDER"
   tls:
     - hosts:
-      {{- range .Values.ingresses.app.hosts }}
+      {{- range .Values.ingresses.docs.hosts }}
         - {{ .host | quote }}
       {{- end }}
-      secretName: {{ $.Chart.Name }}-app-cert
+      secretName: {{ $.Chart.Name }}-docs-cert
   rules:
-    {{- toYaml .Values.ingresses.app.hosts | nindent 4 }}
+    {{- toYaml .Values.ingresses.docs.hosts | nindent 4 }}
