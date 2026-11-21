@@ -10,11 +10,14 @@ package-helm-chart:
   script:
     - echo "HELM_ARTIFACT_JOB_NAME=$CI_JOB_NAME" >> package.env
     - echo "Updating deployment URLs..."
+    - ': "${DASHBOARD_IMAGE:=$IMAGE_REPOSITORY_DASHBAOARD}"'
+    - ': "${DOCS_IMAGE:=$IMAGE_REPOSITORY_DOCS}"'
+    - export BACKEND_IMAGE FRONTEND_IMAGE
     - yq e -i '(.hosts.dashboard // "default_value") = env(PROJECT_DASHBOARD_URL_PROD)' $VALUES_FILE
     - yq e -i '(.hosts.docs // "default_value") = env(PROJECT_DOCS_URL_PROD)' $VALUES_FILE
     - yq e -i '(.hosts.drizzle // "default_value") = env(PROJECT_DRIZZLE_URL_PROD)' $VALUES_FILE
-    - yq e -i '(.dashboard.image.repository) = $IMAGE_REPOSITORY_DASHBAOARD' $VALUES_FILE
-    - yq e -i '(.docs.image.repository) = $IMAGE_REPOSITORY_DOCS' $VALUES_FILE
+    - yq e -i '(.dashboard.image.repository) = env(BACKEND_IMAGE)' $VALUES_FILE
+    - yq e -i '(.docs.image.repository) = env(FRONTEND_IMAGE)' $VALUES_FILE
     - yq e -i '(.dashboard.env.oidcClientSecret) = env(NUXT_OAUTH_KEYCLOAK_CLIENT_SECRET)' $VALUES_FILE
     - yq e -i '(.dashboard.env.nuxtSessionPassword) = env(NUXT_SESSION_PASSWORD)' $VALUES_FILE
     - yq e -i '(.dashboard.env.nuxtPublicLandingPageUrl) = env(PROJECT_DOCS_URL_PROD)' $VALUES_FILE
