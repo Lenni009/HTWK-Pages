@@ -64,7 +64,7 @@ spec:
             {{- end }}
             {{- if .Values.persistence.enabled }}
             - name: {{ include "pages.name" . }}-storage
-              mountPath: /uploads
+              mountPath: /app/uploads
             {{- end }}
           livenessProbe:
             {{- toYaml .Values.livenessProbe | nindent 12 }}
