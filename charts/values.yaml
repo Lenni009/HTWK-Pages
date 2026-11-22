@@ -65,7 +65,7 @@ docs:
     tag: 'latest'
 
 cleanup:
-  schedule: "@hourly"
+  schedule: "@monthly"
   image:
     repository: 'PLACEHOLDER'
     pullPolicy: Always
@@ -83,10 +83,17 @@ livenessProbe:
   httpGet:
     path: /
     port: http
+  periodSeconds: 10
+  timeoutSeconds: 3
+  failureThreshold: 5
 readinessProbe:
   httpGet:
     path: /
     port: http
+  periodSeconds: 10
+  timeoutSeconds: 3
+  failureThreshold: 3
+  successThreshold: 1
 
 middlewares:
   httpsIPWhitelist:
