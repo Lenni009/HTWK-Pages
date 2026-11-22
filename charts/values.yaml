@@ -65,7 +65,7 @@ docs:
     tag: 'latest'
 
 cleanup:
-  schedule: "@hourly"
+  schedule: "@monthly"
   image:
     repository: 'PLACEHOLDER'
     pullPolicy: Always
