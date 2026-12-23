@@ -38,7 +38,7 @@ definePageMeta({
         <li>
           GitLab:
           <a
-            href="https://gitlab.dit.htwk-leipzig.de/htwk-software/pages"
+            href="https://gitlab.dit.htwk-leipzig.de/htwk-software/htwk-pages"
             rel="noopener"
             target="_blank"
             >GitLab Repository</a
