@@ -4,13 +4,28 @@ outline: false
 
 # Datenschutzerklärung
 
-Diese Datenschutzerklärung informiert Sie über die Art, den Umfang und den Zweck der Erhebung und Verwendung personenbezogener Daten des HTWK Linktrees. Die App speichert oder verarbeitet keine Nutzerdaten. Das Hosting erfolgt über die Server des Fachschaftsrats Informatik & Medien der HTWK Leipzig.
+Diese Datenschutzerklärung informiert Sie über die Art, den Umfang und den Zweck der Erhebung und Verwendung personenbezogener Daten der HTWK Pages App. Die App ist in zwei Teile gegliedert: Die Dokumentation (https://pages.fsr.imn.htwk-leipzig.de) und das Dashboard (https://dashboard.pages.fsr.imn.htwk-leipzig.de). Das Hosting erfolgt über die Server des Fachschaftsrats Informatik & Medien der HTWK Leipzig.
 
 ## Erhebung und Speicherung personenbezogener Daten sowie Art und Zweck von deren Verwendung
 
 ### Nutzung der App
 
-Die Link-Favoriten sowie die Sortierung der Einträge werden lokal auf dem Gerät gespeichert und verarbeitet und nie an externe Geräte übertragen. Ansonsten werden keine personenbezogenen Daten erhoben und gespeichert. Keinerlei Daten verlassen das lokale Gerät.
+#### Dokumentation
+
+Es werden keine personenbezogenen Daten erhoben und gespeichert. Keinerlei Daten verlassen das lokale Gerät.
+
+#### Dashboard
+
+Folgende personenbezogenen Daten werden gespeichert:
+
+- Nutzername (Login Kürzel)
+- Alle hochgeladenen Dateien
+
+Der Login erfolgt über den Keycloak Server der HTWK über das OpenID Connect Protokoll.
+
+Der Server der App speichert das Login Kürzel der Person, um sie später wieder zuordnen zu können, sowie um darauf die Pfade zu den hochgeladenen Dateien zu generieren.
+
+Die gespeicherten Daten sind ausschließlich innerhalb der App einsehbar und werden nicht gezielt mit Dritten geteilt (die generierten URLs mit den Login Kürzeln sind öffentlich erreichbar und können damit von Dritten gesammelt werden). Es werden keine analytischen Daten erhoben.
 
 ### Hosting
 
@@ -27,4 +42,4 @@ Diese App wird von den Servern des Fachschaftsrats Informatik & Medien der HTWK 
 
 ### Änderungen dieser Datenschutzrichtlinie
 
-Wir behalten uns vor, diese Datenschutzerklärung anzupassen, damit sie stets den aktuellen rechtlichen Anforderungen entspricht oder um Änderungen des HTWK Linktrees in der Datenschutzerklärung umzusetzen. Für Ihren erneuten Besuch gilt dann die neue Datenschutzerklärung.
+Wir behalten uns vor, diese Datenschutzerklärung anzupassen, damit sie stets den aktuellen rechtlichen Anforderungen entspricht oder um Änderungen der HTWK Pages App in der Datenschutzerklärung umzusetzen. Für Ihren erneuten Besuch gilt dann die neue Datenschutzerklärung.
