@@ -7,6 +7,8 @@ WORKDIR /app
 # Accept build argument for db admin panel url and set it
 ARG VITE_DASHBOARD_URL
 ENV VITE_DASHBOARD_URL=${VITE_DASHBOARD_URL}
+ARG VITE_LANDING_PAGE_URL
+ENV VITE_LANDING_PAGE_URL=${VITE_LANDING_PAGE_URL}
 
 # Copy package.json and package-lock.json
 COPY package*.json ./

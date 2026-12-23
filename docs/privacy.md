@@ -2,9 +2,13 @@
 outline: false
 ---
 
+<script setup lang="ts">
+import { data } from "../.vitepress/env.data";
+</script>
+
 # Datenschutzerklärung
 
-Diese Datenschutzerklärung informiert Sie über die Art, den Umfang und den Zweck der Erhebung und Verwendung personenbezogener Daten der HTWK Pages App. Die App ist in zwei Teile gegliedert: Die Dokumentation (https://pages.fsr.imn.htwk-leipzig.de) und das Dashboard (https://dashboard.pages.fsr.imn.htwk-leipzig.de). Das Hosting erfolgt über die Server des Fachschaftsrats Informatik & Medien der HTWK Leipzig.
+Diese Datenschutzerklärung informiert Sie über die Art, den Umfang und den Zweck der Erhebung und Verwendung personenbezogener Daten der HTWK Pages App. Die App ist in zwei Teile gegliedert: Die Dokumentation (<a :href="data.landingpageUrl" target="_blank" rel="noreferrer">{{ data.landingpageUrl }}</a>) und das Dashboard (<a :href="data.dashboardUrl" target="_blank" rel="noreferrer">{{ data.dashboardUrl }}</a>). Das Hosting erfolgt über die Server des Fachschaftsrats Informatik & Medien der HTWK Leipzig.
 
 ## Erhebung und Speicherung personenbezogener Daten sowie Art und Zweck von deren Verwendung
 
