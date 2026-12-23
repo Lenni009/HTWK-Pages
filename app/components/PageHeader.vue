@@ -24,7 +24,7 @@ const headerSlot = computed(() => (isInfoPage.value ? 'center' : 'start'));
       <NuxtLink
         class="h1-link"
         to="/"
-        ><h1 class="m-0">Pages</h1></NuxtLink
+        ><h1 class="m-0">HTWK Pages</h1></NuxtLink
       >
     </template>
     <template #end>

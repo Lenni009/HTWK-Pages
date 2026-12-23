@@ -1,39 +1,72 @@
-# Nuxt Minimal Starter
+# HTWK Pages
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Static websitehosting at HTWK Leipzig.
 
-## Setup
+## Project Setup (Dashboard)
 
-Make sure to install dependencies:
+### Prerequisites
 
-```bash
-# npm
+```sh
 npm install
 ```
 
-## Development Server
+### Compile and Hot-Reload for Development
 
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
+```sh
 npm run dev
 ```
 
-## Production
+### Format & Lint
 
-Build the application for production:
+```sh
+npm run format
+```
 
-```bash
-# npm
+```sh
+npm run lint
+```
+
+```sh
+npm run lint:fix
+```
+
+### Graphically View Database
+
+> [!important]
+> You must have [Bun](https://bun.sh/) installed
+
+```sh
+npm run view-db
+```
+
+### Create DB Migration Files
+
+```sh
+npm run generate
+```
+
+### Type-Check, Compile and Minify for Production
+
+```sh
 npm run build
 ```
 
-Locally preview production build:
+## Project Setup (Documentation)
 
-```bash
-# npm
-npm run preview
+### Prerequisites
+
+```sh
+npm install
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+### Compile and Hot-Reload for Development
+
+```sh
+npm run docs:dev
+```
+
+### Type-Check, Compile and Minify for Production
+
+```sh
+npm run docs:build
+```

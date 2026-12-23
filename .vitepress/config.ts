@@ -3,7 +3,7 @@ import { defineConfig } from 'vitepress';
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
-  title: 'Pages',
+  title: 'HTWK Pages',
   description: 'Hosting für statische Webseiten',
   srcDir: 'docs',
   lang: 'de-DE',
@@ -39,7 +39,7 @@ export default defineConfig({
     },
 
     socialLinks: [
-      { icon: 'gitlab', link: 'https://gitlab.dit.htwk-leipzig.de/htwk-software/pages' },
+      { icon: 'gitlab', link: 'https://gitlab.dit.htwk-leipzig.de/htwk-software/htwk-pages' },
       { icon: 'discord', link: 'https://discord.gg/em8phdkMsz' },
     ],
   },

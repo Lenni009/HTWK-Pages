@@ -11,7 +11,7 @@ definePageMeta({
     <section>
       <p>
         Diese Datenschutzerklärung informiert Sie über die Art, den Umfang und den Zweck der Erhebung und Verwendung
-        personenbezogener Daten der Pages App. Die App verarbeitet nur die zum Betrieb notwendigen und sichtbaren Daten.
+        personenbezogener Daten der HTWK Pages App. Die App verarbeitet nur die zum Betrieb notwendigen und sichtbaren Daten.
         Es werden keinerlei analytische Daten erhoben. Das Hosting erfolgt über die Server des Fachschaftsrats
         Informatik & Medien der HTWK Leipzig.
       </p>
@@ -67,7 +67,7 @@ definePageMeta({
 
       <p>
         Wir behalten uns vor, diese Datenschutzerklärung anzupassen, damit sie stets den aktuellen rechtlichen
-        Anforderungen entspricht oder um Änderungen der Pages App in der Datenschutzerklärung umzusetzen. Für Ihren
+        Anforderungen entspricht oder um Änderungen der HTWK Pages App in der Datenschutzerklärung umzusetzen. Für Ihren
         erneuten Besuch gilt dann die neue Datenschutzerklärung.
       </p>
     </section>

@@ -3,7 +3,7 @@
 layout: home
 
 hero:
-  name: Pages
+  name: HTWK Pages
   tagline: Hosting für statische Webseiten
   actions:
     - theme: brand
