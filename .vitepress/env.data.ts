@@ -1,5 +1,5 @@
-import { dashboardUrl } from './env';
+import { dashboardUrl, landingpageUrl } from './env';
 
 export default {
-  load: () => dashboardUrl,
+  load: () => ({ dashboardUrl, landingpageUrl }),
 };

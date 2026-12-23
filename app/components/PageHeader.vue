@@ -1,26 +1,6 @@
-<script setup lang="ts">
-import LoginButton from './LoginButton.vue';
-import ThemeSwitch from './ThemeSwitch.vue';
-
-const route = useRoute();
-
-const isInfoPage = computed(() => route.meta.isInfoPage);
-const headerSlot = computed(() => (isInfoPage.value ? 'center' : 'start'));
-</script>
-
 <template>
   <Toolbar>
-    <template
-      #start
-      v-if="isInfoPage"
-    >
-      <NuxtLink
-        v-if="isInfoPage"
-        to="/"
-        >&larr; Zurück zur Hauptseite</NuxtLink
-      >
-    </template>
-    <template #[headerSlot]>
+    <template #start>
       <NuxtLink
         class="h1-link"
         to="/"
