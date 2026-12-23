@@ -6,7 +6,7 @@ export default defineConfig({
   title: 'HTWK Pages',
   description: 'Hosting für statische Webseiten',
   srcDir: 'docs',
-  lang: 'de-DE',
+  lang: 'de',
   cleanUrls: true,
   markdown: {
     container: {
@@ -16,6 +16,9 @@ export default defineConfig({
       infoLabel: 'INFO',
       detailsLabel: 'DETAILS',
     },
+  },
+  vite:  {
+    publicDir: "../public",
   },
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
