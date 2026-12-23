@@ -32,6 +32,7 @@ export default defineConfig({
     nav: [
       { text: 'Home', link: '/', activeMatch: '^/$' },
       { text: 'Dokumentation', link: '/documentation', activeMatch: '/documentation' },
+      { text: 'Dashboard', link: dashboardUrl },
     ],
 
     footer: {
