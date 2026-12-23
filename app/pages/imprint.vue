@@ -51,7 +51,7 @@ definePageMeta({
       <h3>Haftungsausschluss</h3>
 
       <p>
-        Die Funktionen der Pages App wurden mit größter Sorgfalt getestet. Es können dennoch Bugs und Fehler auftreten.
+        Die Funktionen der HTWK Pages App wurden mit größter Sorgfalt getestet. Es können dennoch Bugs und Fehler auftreten.
         Diese können an die oben angegebenen Kontaktdaten gemeldet werden.
       </p>
       <p>Der Fachschaftsrat Informatik & Medien ist nicht für die von Nutzenden gehosteten Seiten verantwortlich.</p>

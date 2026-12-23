@@ -3,7 +3,7 @@ import { defineConfig } from 'vitepress';
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
-  title: 'Pages',
+  title: 'HTWK Pages',
   description: 'Hosting für statische Webseiten',
   srcDir: 'docs',
   lang: 'de-DE',
