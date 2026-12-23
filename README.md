@@ -1,6 +1,6 @@
 # HTWK Pages
 
-Statisches Webseitenhosting der HTWK.
+Static websitehosting at HTWK Leipzig.
 
 ## Project Setup (Dashboard)
 
