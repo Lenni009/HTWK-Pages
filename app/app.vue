@@ -2,6 +2,11 @@
 const route = useRoute();
 
 const isInfoPage = computed(() => route.meta.isInfoPage);
+
+const config = useRuntimeConfig();
+const buildUrlWithLandingPageBase = (path: string) => `https://${config.public.landingPageUrl}/${path}`;
+const imprintUrl = buildUrlWithLandingPageBase('imprint');
+const privacyUrl = buildUrlWithLandingPageBase('privacy');
 </script>
 
 <template>
@@ -18,9 +23,9 @@ const isInfoPage = computed(() => route.meta.isInfoPage);
   <template v-if="!isInfoPage">
     <hr />
     <footer class="footer">
-      <NuxtLink to="/imprint">Impressum</NuxtLink>
+      <NuxtLink :to="imprintUrl">Impressum</NuxtLink>
       <span>|</span>
-      <NuxtLink to="/privacy">Datenschutz</NuxtLink>
+      <NuxtLink :to="privacyUrl">Datenschutz</NuxtLink>
     </footer>
   </template>
 </template>
