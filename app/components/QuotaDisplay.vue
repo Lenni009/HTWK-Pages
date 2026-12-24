@@ -14,16 +14,21 @@ const colours: Record<'red' | 'yellow' | 'green', { colour: string; threshold: n
   red: { colour: '--p-button-danger-background', threshold: 90 },
 };
 
-const quotaColour = computed<string>(() => {
-  if (usedQuotaPercentage.value >= colours.red.threshold) {
+function getQuotaColour(quotaPercent: number) {
+  if (quotaPercent >= colours.red.threshold) {
     return colours.red.colour;
   }
 
-  if (usedQuotaPercentage.value >= colours.yellow.threshold) {
+  if (quotaPercent >= colours.yellow.threshold) {
     return colours.yellow.colour;
   }
 
   return colours.green.colour;
+}
+
+const quotaColour = computed<string>(() => {
+  const colour = getQuotaColour(usedQuotaPercentage.value);
+  return `var(${colour})`;
 });
 </script>
 
@@ -47,7 +52,7 @@ const quotaColour = computed<string>(() => {
 
 <style scoped>
 .quota-meter {
-  --p-progressbar-value-background: var(v-bind(quotaColour));
+  --p-progressbar-value-background: v-bind(quotaColour);
   display: flex;
   align-items: center;
   margin-inline-start: auto;
