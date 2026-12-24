@@ -1,11 +1,19 @@
 <script setup lang="ts">
 import { FilterMatchMode } from '@openvue/core/api';
 import { buildProjectUrl } from '#shared/utils/url';
+import { defaultMaxStoragePerUser } from '#shared/variables/file';
 import { formatFileSize } from '~/utils/filesize';
 import { getProjects } from '@/utils/api';
 import { unixTimestampSecondsToDate } from '#shared/utils/time';
 
-const { data: projects, refresh } = await getProjects();
+const { data: projectsData, refresh } = await getProjects();
+
+const projects = computed(() => projectsData.value?.projects ?? []);
+
+const quotaData = computed(() => ({
+  totalQuota: projectsData.value?.totalQuota ?? defaultMaxStoragePerUser,
+  usedQuota: projectsData.value?.usedQuota ?? 0,
+}));
 
 const { user } = useUserSession();
 const userId = computed(() => user.value?.userId ?? '');
@@ -45,19 +53,24 @@ const filters = ref({
       <div class="table-header">
         <h2 class="m-0">Meine Projekte</h2>
 
-        <template v-if="projects?.length">
-          <search>
-            <IconField>
-              <InputIcon class="oi oi-search" />
-              <InputText
-                v-model="filters.projectName.value"
-                placeholder="Durchsuchen"
-              />
-            </IconField>
-          </search>
+        <search
+          v-if="projects?.length"
+          class="search-input"
+        >
+          <IconField>
+            <InputIcon class="oi oi-search" />
+            <InputText
+              v-model="filters.projectName.value"
+              placeholder="Durchsuchen"
+            />
+          </IconField>
+        </search>
 
-          <NewProject @create="refresh()" />
-        </template>
+        <QuotaDisplay v-bind="quotaData" />
+        <NewProject
+          v-if="projects?.length"
+          @create="refresh()"
+        />
       </div>
     </template>
     <Column
@@ -138,8 +151,12 @@ const filters = ref({
 .table-header {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 1rem;
   justify-content: space-between;
   align-items: center;
+}
+
+.search-input {
+  margin-right: auto;
 }
 </style>
