@@ -17,8 +17,8 @@ export default defineConfig({
       detailsLabel: 'DETAILS',
     },
   },
-  vite:  {
-    publicDir: "../public",
+  vite: {
+    publicDir: '../public',
   },
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
@@ -31,6 +31,11 @@ export default defineConfig({
     darkModeSwitchTitle: 'Zum dunklen Modus wechseln',
     sidebarMenuLabel: 'Menü',
     returnToTopLabel: 'Zurück zum Anfang',
+
+    editLink: {
+      pattern: 'https://gitlab.dit.htwk-leipzig.de/htwk-software/htwk-pages/edit/main/docs/:path',
+      text: 'Diese Seite auf GitLab bearbeiten',
+    },
 
     nav: [
       { text: 'Home', link: '/', activeMatch: '^/$' },
@@ -47,6 +52,10 @@ export default defineConfig({
       { icon: 'discord', link: 'https://discord.gg/em8phdkMsz' },
     ],
   },
+  head: [
+    ['meta', { name: 'application-name', content: 'HTWK Pages' }],
+    ['meta', { name: 'apple-mobile-web-app-title', content: 'HTWK Pages' }],
+  ],
 
   transformPageData(pageData) {
     if (pageData.frontmatter.layout === 'home') {

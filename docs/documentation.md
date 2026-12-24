@@ -32,6 +32,27 @@ Im Projektnamen sind folgende Zeichen erlaubt:
 
 Leerzeichen werden automatisch zu `_` konvertiert. Großbuchstaben werden automatisch zu Kleinbuchstaben konvertiert.
 
+## Base Path Konfiguration
+
+Damit die Seiten ordnungsgmäß funktionieren, müssen die verlinkten URLs für JS und CSS (und ggf. andere Assets) entweder relativ sein oder dem Schema `/<Login Kürzel>/<Projektname>/` folgen.
+
+### Vite
+
+Wenn [Vite](https://vite.dev/) als Bundler genutzt wird, kann die [`base`](https://vite.dev/config/shared-options#base) Option in der Vite Config verwendet werden.
+
+```ts
+// vite.config.ts
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  base: '/mmusterm/beispiel-projekt/',
+});
+```
+
+## Speicherplatz erhöhen
+
+Standardmäßig hat jede Person 1GB Speicherplatz. Du kannst jederzeit beim FSR IM eine Erhöhung anfragen. Dafür schreibst du eine kurze formlose Mail an [fsr.fim@lists.htwk-leipzig.de](mailto:fsr.fim@lists.htwk-leipzig.de) und sagst wie viel Speicherplatz du brauchst und wofür.
+
 ## API Token verwalten
 
 - Jeder API Token ist einem Projekt zugeordnet und kann nur für dieses Projekt verwendet werden
