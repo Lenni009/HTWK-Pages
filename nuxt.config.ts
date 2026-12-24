@@ -11,7 +11,7 @@ export default defineNuxtConfig({
     },
     nodeTsConfig: {
       include: ['../cleanup/**/*'],
-    }
+    },
   },
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
@@ -34,6 +34,16 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       landingPageUrl: '',
+    },
+  },
+
+  app: {
+    head: {
+      title: 'HTWK Pages',
+      htmlAttrs: {
+        lang: 'de',
+      },
+      meta: [{ name: 'apple-mobile-web-app-title', content: 'HTWK Pages' }],
     },
   },
 });
