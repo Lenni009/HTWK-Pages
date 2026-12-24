@@ -17,8 +17,8 @@ export default defineConfig({
       detailsLabel: 'DETAILS',
     },
   },
-  vite:  {
-    publicDir: "../public",
+  vite: {
+    publicDir: '../public',
   },
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
@@ -47,6 +47,10 @@ export default defineConfig({
       { icon: 'discord', link: 'https://discord.gg/em8phdkMsz' },
     ],
   },
+  head: [
+    ['meta', { name: 'application-name', content: 'HTWK Pages' }],
+    ['meta', { name: 'apple-mobile-web-app-title', content: 'HTWK Pages' }],
+  ],
 
   transformPageData(pageData) {
     if (pageData.frontmatter.layout === 'home') {
