@@ -43,14 +43,7 @@ export default defineNuxtConfig({
       htmlAttrs: {
         lang: 'de',
       },
-      link: [
-        { rel: 'icon', type: 'image/png', href: '/favicon-96x96.png', sizes: '96x96' },
-        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
-        { rel: 'shortcut icon', href: '/favicon.ico' },
-        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' },
-        { rel: 'manifest', href: '/site.webmanifest' },
-      ],
-      meta: [{ name: 'apple-mobile-web-app-title', content: "Mic's Out" }],
+      meta: [{ name: 'apple-mobile-web-app-title', content: 'HTWK Pages' }],
     },
   },
 });
