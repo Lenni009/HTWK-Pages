@@ -32,6 +32,11 @@ export default defineConfig({
     sidebarMenuLabel: 'Menü',
     returnToTopLabel: 'Zurück zum Anfang',
 
+    editLink: {
+      pattern: 'https://gitlab.dit.htwk-leipzig.de/htwk-software/htwk-pages/edit/main/docs/:path',
+      text: 'Diese Seite auf GitLab bearbeiten',
+    },
+
     nav: [
       { text: 'Home', link: '/', activeMatch: '^/$' },
       { text: 'Dokumentation', link: '/documentation', activeMatch: '/documentation' },
